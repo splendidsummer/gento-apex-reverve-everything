@@ -1,0 +1,24 @@
+#!/bin/bash
+set -e
+
+case "${1:-}" in
+  remove|purge)
+    # Fallback if prerm could not finish; preserve non-Core Camera files.
+    if [ -r /usr/local/share/apex/stack/apex_camera_control.sh ]; then
+      as_root() { "$@"; }
+      source /usr/local/share/apex/stack/apex_camera_control.sh
+      remove_core_camera_control
+    fi
+    rm -f /etc/systemd/system/apex-stack.service
+    rm -f /etc/systemd/system/apex-container-control.service
+    rm -f /usr/local/libexec/apex/apex_container_control.py
+    rm -f /usr/local/libexec/apex/apexctl
+    rm -f /usr/local/bin/apexctl
+    rm -f /etc/apex/apex-stack.env
+    rm -rf /usr/local/share/apex/stack
+    # Customer config, logs, BAG data and rollback releases are retained.
+    systemctl daemon-reload 2>/dev/null || true
+    ;;
+esac
+
+exit 0

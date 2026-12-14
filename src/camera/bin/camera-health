@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+camera_root=/opt/kernelmind/apex_camera
+if [[ "${APEX_CAMERA_HEALTH_CONTEXT:-}" != 1 ]]; then
+  exec /usr/bin/python3 "${camera_root}/module_config/health_context.py" "$0" "$@"
+fi
+ros_distro="$(tr -d '[:space:]' < "${camera_root}/ros-distro")"
+case "${ros_distro}" in
+  humble) packaged_compute=orin ;;
+  jazzy) packaged_compute=thor ;;
+  *) echo "unsupported Camera ROS distro: ${ros_distro}" >&2; exit 2 ;;
+esac
+
+if [[ $EUID == 0 ]]; then
+  exec "${camera_root}/bin/camera-host-health"
+fi
+APEX_CAMERA_CONFIG_DIR="$("${camera_root}/bin/camera-config" root)"
+export APEX_CAMERA_CONFIG_DIR
+export APEX_WS_SETUP=/dev/null
+"${camera_root}/bin/camera-config" check
+
+
+export APEX_COMPUTE_PLATFORM="${APEX_COMPUTE_PLATFORM:-${packaged_compute}}"
+export HOME=/var/lib/apex-camera ROS_HOME=/var/lib/apex-camera/ros ROS_LOG_DIR=/var/log/apex-camera
+export XDG_CACHE_HOME=/var/cache/apex-camera CUDA_CACHE_PATH=/var/cache/apex-camera/cuda XDG_RUNTIME_DIR=/run/apex-camera
+# shellcheck disable=SC1090
+source "${camera_root}/bin/camera-app-env"
+
+# Core bounds the whole health command to 15 seconds. Keep each ROS graph
+# query tighter and require both the Camera node and an advertised image topic.
+nodes="$(timeout 4s ros2 node list --no-daemon --spin-time 1 2>/dev/null)" || {
+  echo "Camera ROS graph is unavailable" >&2
+  exit 1
+}
+grep -Eq '(^|/)quad_csi_quickview$' <<<"${nodes}" || {
+  echo "Camera ROS node is unavailable" >&2
+  exit 1
+}
+topics="$(timeout 4s ros2 topic list --no-daemon --spin-time 1 2>/dev/null)" || {
+  echo "Camera ROS topics are unavailable" >&2
+  exit 1
+}
+grep -Eq '^/camera/.+/(image_nv12|image_h264|image_raw/compressed)$' <<<"${topics}" || {
+  echo "No Camera image topic is advertised" >&2
+  exit 1
+}
+echo "Camera ROS node and image topic are available"

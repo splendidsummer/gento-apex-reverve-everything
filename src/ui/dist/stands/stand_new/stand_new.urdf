@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纯支架（无臂）—— 供 assembleStand 任意臂模板拼装，定义 mount_left/mount_right 挂载 frame（法兰基准） -->
+<robot name="stand_new">
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/base/new/ZJ_Robot_link.STL"/>
+      </geometry>
+      <material name="new_base_material">
+        <color rgba="0.80000392 0.80000392 0.80000392 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="mount_left"/>
+  <joint name="mount_to_left" type="fixed">
+    <parent link="base_link"/>
+    <child link="mount_left"/>
+    <origin rpy="-1.5708 0 0" xyz="0 0.2005 1.121"/>
+  </joint>
+  <link name="mount_right"/>
+  <joint name="mount_to_right" type="fixed">
+    <parent link="base_link"/>
+    <child link="mount_right"/>
+    <origin rpy="1.5708 0 0" xyz="0 -0.2005 1.121"/>
+  </joint>
+</robot>

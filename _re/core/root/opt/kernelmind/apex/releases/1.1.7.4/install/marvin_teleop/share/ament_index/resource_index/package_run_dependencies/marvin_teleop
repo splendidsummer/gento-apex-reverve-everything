@@ -1,0 +1,1 @@
+rclcpp;rclpy;std_msgs;sensor_msgs;geometry_msgs;visualization_msgs;tf2;tf2_ros;tf2_geometry_msgs;nlohmann-json;marvin_msgs;move;marvin_description;pinocchio;hpp-fcl;marvin_qp_controller;python3-yaml;rosidl_default_runtime;ros2launch;ament_lint_auto;ament_lint_common;ament_cmake_pytest;python3-pytest;python3-numpy;ament_index_python

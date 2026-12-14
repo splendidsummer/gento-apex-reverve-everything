@@ -1,0 +1,148 @@
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found ament_index_cpp: 1.4.0 (/opt/ros/humble/share/ament_index_cpp/cmake)
+-- Found rclcpp: 16.0.17 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+-- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+-- Found visualization_msgs: 4.9.0 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found marvin_msgs: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/share/marvin_msgs/cmake)
+-- Found move: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/share/move/cmake)
+-- pinocchio_default FOUND. pinocchio_default at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_default.so
+-- pinocchio_parsers FOUND. pinocchio_parsers at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_parsers.so
+-- boost_filesystem FOUND. boost_filesystem at /lib/x86_64-linux-gnu/libboost_filesystem.so
+-- Found Boost: /usr/include (found version "1.74.0") found components: filesystem serialization system 
+-- eigenpy FOUND. eigenpy at /opt/ros/humble/lib/x86_64-linux-gnu/libeigenpy.so
+-- Checking for NumPy
+--   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+--   NUMPY_VERSION=1.21.5
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development.Module NumPy 
+-- PythonLibraryDirs: 
+-- PythonLibVersionString: 3.10.12
+-- Python site lib: lib/python3.10/site-packages
+-- Python include dirs: /usr/include/python3.10
+-- Checking for NumPy
+--   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+--   NUMPY_VERSION=1.21.5
+-- NumPy include dir: /usr/lib/python3/dist-packages/numpy/core/include
+-- Found Boost: /usr/include (found version "1.74.0") found components: python310 
+-- Default C++ standard: 201703
+-- Minimal C++ standard upgraded to 11
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- hpp-fcl FOUND. hpp-fcl at /opt/ros/humble/lib/x86_64-linux-gnu/libhpp-fcl.so
+-- Found Boost: /usr/include (found version "1.74.0") found components: chrono serialization filesystem 
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- Found nlohmann_json: /usr/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.10.5") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop
+[ 20%] Building CXX object CMakeFiles/controller_udp.dir/src/controller_udp_node.cpp.o
+[ 40%] Building CXX object CMakeFiles/teleop_manager_v2.dir/src/IK_node.cpp.o
+[ 60%] Building CXX object CMakeFiles/controller_udp.dir/src/rtudp_receiver.cpp.o
+[ 60%] Built target ament_cmake_python_copy_marvin_teleop
+running egg_info
+creating marvin_teleop.egg-info
+writing marvin_teleop.egg-info/PKG-INFO
+writing dependency_links to marvin_teleop.egg-info/dependency_links.txt
+writing top-level names to marvin_teleop.egg-info/top_level.txt
+writing manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+reading manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+writing manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+[ 60%] Built target ament_cmake_python_build_marvin_teleop_egg
+[ 80%] Linking CXX executable controller_udp
+[ 80%] Built target controller_udp
+[100%] Linking CXX executable teleop_manager_v2
+[100%] Built target teleop_manager_v2
+-- Install configuration: "Release"
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/controller_udp
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/controller_udp" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_manager_v2
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_manager_v2" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop/oneEuro_filter.h
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop/rtudp_receiver.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_750.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_skye_v1.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_udp_mock.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_615.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/hardware_sim.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_skye_v2_920.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v2.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_680.launch.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v2
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v2/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v2_920
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v2_920/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_robot.srdf
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v1
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v1/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_680
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_680/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/ccs_m3.MvKDCfg
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/robot_param_m3.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/robot_param_m6.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_750
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_750/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_CCS_m3.urdf
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_CCS_m6.urdf
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_615
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_615/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/ccs_m6.MvKDCfg
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/6dof_maker.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/footpad_reader.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/hardware_sim.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/IK_viewer.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/set_human_scale_user.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_udp_mock.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/pythonpath.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/pythonpath.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/SOURCES.txt
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/__init__.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/launch_config.py
+Listing '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop'...
+Compiling '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/__init__.py'...
+Compiling '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/launch_config.py'...
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/package_run_dependencies/marvin_teleop
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/parent_prefix_path/marvin_teleop
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/ament_prefix_path.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/ament_prefix_path.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/path.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/path.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.bash
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.zsh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/package.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/packages/marvin_teleop
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/cmake/marvin_teleopConfig.cmake
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/cmake/marvin_teleopConfig-version.cmake
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/package.xml

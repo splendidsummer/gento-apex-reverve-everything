@@ -1,0 +1,15 @@
+#!/bin/bash
+set -e
+for unit in apex-camera.service apex-camera-docker.service; do
+  if systemctl is-active --quiet "$unit"; then
+    echo "Stop Camera and recording before installing: $unit" >&2; exit 1
+  fi
+done
+if command -v docker >/dev/null 2>&1 && [ "$(docker inspect --format '{{.State.Running}}' apex-camera 2>/dev/null || true)" = true ]; then
+  echo 'Stop the apex-camera container before replacing its Deb application' >&2; exit 1
+fi
+previous=/opt/kernelmind/apex_camera/install/gmsl_quadcam/share/gmsl_quadcam/config
+if [[ -f "${previous}/quad_quickview.yaml" ]]; then
+  install -d -m 0755 /var/lib/apex-camera/previous-factory
+  cp -a "${previous}/." /var/lib/apex-camera/previous-factory/
+fi

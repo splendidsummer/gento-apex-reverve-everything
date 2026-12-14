@@ -1,0 +1,49 @@
+#!/bin/sh
+set -eu
+
+ROOT=/opt/kernelmind/apex_tool
+STACK=/etc/apex/apex-stack.env
+test -r "$STACK" || { echo 'Install the original Common Core first; host-native Core is unsupported.' >&2; exit 2; }
+test -r /usr/local/libexec/apex/module_config_provider.py || { echo 'Upgrade to Core with independent module configuration support first.' >&2; exit 2; }
+test -r /usr/local/libexec/apex/apex_module_lifecycle.py || { echo 'Core module executor missing.' >&2; exit 2; }
+
+# No host ROS/SDK install, no network, no hardware, no Core writes.
+image="$(/usr/bin/python3 - "$ROOT/libexec" "$STACK" <<'PY'
+import re, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from tool_runtime import read_env
+stack = read_env(Path(sys.argv[2]))
+image = stack.get('APEX_RUNTIME_IMAGE', '')
+if stack.get('APEX_ROS_DISTRO') != 'humble' or not re.fullmatch(r'sha256:[0-9a-f]{64}', image):
+    raise SystemExit('Validated immutable Humble Common Runtime required')
+print(image)
+PY
+)"
+/usr/bin/docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges:true \
+    --entrypoint /bin/bash --mount "type=bind,src=$ROOT,dst=$ROOT" \
+    "$image" "$ROOT/wuji2_runtime/install_runtime.sh"
+
+/usr/bin/python3 "$ROOT/libexec/install_tool_config.py"
+
+set --
+if [ "${DEBIAN_FRONTEND:-}" = noninteractive ] || ! test -r /dev/tty || ! test -w /dev/tty; then
+    set -- --noninteractive
+fi
+if [ -n "${APEX_TOOL_PROFILE:-}" ]; then
+    set -- "$@" --type "$APEX_TOOL_PROFILE"
+fi
+if [ -n "${APEX_TOOL_TRANSPORT:-}" ]; then
+    set -- "$@" --transport "$APEX_TOOL_TRANSPORT"
+fi
+/usr/bin/python3 "$ROOT/libexec/configure_tool.py" "$@"
+
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload
+fi
+if command -v udevadm >/dev/null 2>&1; then
+    udevadm control --reload-rules
+fi
+echo 'Tool installed. Tool configuration is independent; no driver was started.'
+echo 'Existing devices may need reconnecting for new udev permissions.'
+echo 'Read /opt/kernelmind/apex_tool/COMMON_RUNTIME.md before starting Tool.'

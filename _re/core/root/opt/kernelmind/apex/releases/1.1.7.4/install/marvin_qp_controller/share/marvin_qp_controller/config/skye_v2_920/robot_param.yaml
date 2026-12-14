@@ -1,0 +1,11 @@
+/**:
+  ros__parameters:
+    control_frequency_hz: 250.0
+    body_joint_num: 3
+    mink_scene_file: Gento_Skye_v2_920/scene_teleop_skye_v2_920.xml
+    ik_tasks_file: skye_v2_920/ik_tasks.yaml
+    collision_pairs_file: skye_v2_920/collision_pairs.json
+    velocity_limits_file: skye_v2_920/velocity_limits.json
+    go_home_joint_speed: 0.3
+    go_home_min_duration: 1.0
+    require_go_home_on_startup: true

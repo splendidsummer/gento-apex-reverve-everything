@@ -1,0 +1,19 @@
+[Unit]
+Description=Apex Camera optional Docker executor
+After=docker.service nvargus-daemon.service
+Requires=docker.service
+
+[Service]
+Type=simple
+RuntimeDirectory=apex-camera-docker
+RuntimeDirectoryMode=0755
+ExecStartPre=/opt/kernelmind/apex_camera/bin/prepare_compose.py
+ExecStartPre=/opt/kernelmind/apex_camera/bin/host-argus-prepare
+ExecStart=/opt/kernelmind/apex_camera/bin/camera-compose-run
+ExecStartPost=/opt/kernelmind/apex_camera/bin/camera-docker-wait
+ExecStop=/usr/bin/docker compose -f /run/apex-camera-docker/compose.json stop --timeout 20 camera
+ExecStopPost=/usr/bin/docker compose -f /run/apex-camera-docker/compose.json stop --timeout 20 camera
+TimeoutStartSec=90
+TimeoutStopSec=35
+KillSignal=SIGINT
+Restart=no

@@ -1,0 +1,3005 @@
+===== controller_udp (packages/kernelmind/apex/releases/1.1.7.4/install/marvin_teleop/lib/marvin_teleop/controller_udp)
+/lib/ld-linux-aarch64.so.1
+/ #H
+p)P<
+yqT&
+>UAsKx
+=y@ hC
+MagKf
+T5sL1$w
+#~8g0
+yo_"fX
+W3Omf
+LS?^
+G.yz
+9Y}$
+__cxa_finalize
+_ITM_registerTMCloneTable
+_ITM_deregisterTMCloneTable
+__gmon_start__
+rmw_qos_durability_policy_from_str
+rcl_timer_call
+g_rcutils_logging_initialized
+ros_trace_rclcpp_subscription_init
+rmw_qos_reliability_policy_to_str
+rcl_take_event
+rcutils_logging_initialize
+ros_trace_rclcpp_timer_callback_added
+rcl_subscription_event_init
+rmw_qos_reliability_policy_from_str
+rcl_guard_condition_get_default_options
+rcutils_get_error_string
+rcl_subscription_get_default_options
+rmw_qos_history_policy_from_str
+rcl_publisher_event_init
+ros_trace_rclcpp_callback_register
+rcutils_logging_logger_is_enabled_for
+ros_trace_rclcpp_publish
+rcutils_get_default_allocator
+rcutils_reset_error
+rcutils_log
+rcutils_get_error_state
+rcl_publisher_is_valid_except_context
+rcl_context_is_valid
+ros_trace_callback_start
+rmw_qos_durability_policy_to_str
+rcl_publisher_get_context
+rcl_get_zero_initialized_event
+rmw_qos_liveliness_policy_to_str
+ros_trace_rclcpp_subscription_callback_added
+ros_trace_callback_end
+rmw_qos_liveliness_policy_from_str
+rcl_subscription_options_set_content_filter_options
+rmw_qos_history_policy_to_str
+rcl_publish
+rcl_publisher_get_default_options
+__cxa_throw
+__cxa_begin_catch
+__cxa_pure_virtual
+__cxa_allocate_exception
+__gxx_personality_v0
+__cxa_demangle
+__dynamic_cast
+__cxa_rethrow
+__cxa_end_catch
+__cxa_free_exception
+_Unwind_Resume
+inet_ntop
+pthread_mutex_lock
+pthread_mutex_unlock
+fcntl
+memmove
+sendto
+shutdown
+recv
+localtime_r
+__getauxval
+__libc_start_main
+strcmp
+socket
+inet_pton
+localeconv
+__cxa_atexit
+strtod
+memset
+strtoull
+__snprintf_chk
+recvfrom
+free
+tolower
+close
+strlen
+send
+memcmp
+pthread_rwlock_rdlock
+bind
+abort
+stderr
+memcpy
+listen
+pthread_rwlock_unlock
+poll
+strerror
+accept
+__libc_single_threaded
+__errno_location
+fwrite
+__stack_chk_fail
+strtoll
+setsockopt
+__stack_chk_guard
+libmarvin_msgs__rosidl_typesupport_cpp.so
+libmove__rosidl_typesupport_cpp.so
+libvisualization_msgs__rosidl_typesupport_cpp.so
+liborocos-kdl.so.1.5
+libtf2_ros.so
+librclcpp.so
+liblibstatistics_collector.so
+libstatistics_msgs__rosidl_typesupport_cpp.so
+librcl.so
+libtracetools.so
+librmw.so
+libsensor_msgs__rosidl_typesupport_cpp.so
+libgeometry_msgs__rosidl_typesupport_cpp.so
+libstd_msgs__rosidl_typesupport_cpp.so
+librcutils.so
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+CXXABI_1.3.9
+CXXABI_1.3.2
+CXXABI_1.3
+CXXABI_1.3.5
+TAh@
+TAH@
+TA(@
+aB@9
+j98`
+@9B@
+A9`"
+A9`#
+A9@#
+A9 #
+[9 i
+h88@
+[9 i
+h88@
+5a*@
+@9`$
+5a*@
+5a*@
+5A+@
+Ta"@
+5c*@
+5`2@
+5`R@
+T6h58t
+6h58t
+Ta"@
+Ta"@
+Ta"@
+Ta2@
+Ta"@
+5a*@
+5a*@
+5a*@
+Ta*@
+5`R@
+5`R@
+5`R@
+3is8
+ha8!
+H#8c
+Sis8
+5a*@
+Ta*@
+Ta.@
+! H9
+Hb8bH48
+QaH 8
+3Is8 I`8`
+H"8B
+H$8?
+Ti98
+Ta2@
+TaF@
+Ta:A
+gA9 
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+5a*@
+5a*@
+@9!@
+5a*@
+5a*@
+TaR@
+Tt*@
+Tt*@
+ @9  @9_
+9b`@
+T`jc
+_h!8
+@9@ 
+T`jc
+_h!8
+aj`8Ah 8
+aj`8Ah 8
+T`n@
+Ah`8
+H#8c
+Vhv8
+Ah`8
+H#8c
+hy8 
+@9B@
+A#H9_
+T!#@
+T!'@
+T!O@
+T%_@
+T o@
+< W@
+T!_@
+T!O@
+T!'@
+<E|2
+T@$@
+<AD@
+<K @
+T@L@
+T@\@
+T@l@
+D9JA
+TA @
+3eke8f
+hd8S
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h 8L
+h 8E
+h:8Z
+h 8=
+h!8C
+h:8Z
+h:8Z
+R h58t
+R h58t
+Tz2@
+cBG9
+cBG9
+cBG9
+TcBG9
+I9Z#(
+TcBG9
+I9Z#(
+TcBG9
+TcBG9
+I9Z##
+TcBG9
+&Dma"
+Ta_B
+D9j'
+DmJ$DmH(@
+b"@9"
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Ta:@
+Ta*@
+cBG9
+cBG9
+Tcb@
+Rs:@
+_h68
+T`"H9sB
+a"H9
+T`"@
+TD @
+Ta*@
+Tb:@
+Tcb@
+cA98
+Tb:@
+Tcb@
+cA98
+A)N~@
+ha8B
+T&}@
+T!}@
+hd8%
+hf8'
+h&8_
+*a2A
+*a2A
+*a2A
+OC|C
+7By 
+@9 ?
+@9z"@
+T!8@9?
+T  @9`"
+h48`
+h48`
+9!`<
+@9B@
+@9sB
+@9B@
+@9c@
+@9B@
+@9c@
+k;8@
+@9B@
+@9c@
+@9sB
+k;8@
+@9B@
+@9c@
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+h88|
+`R@9
+TaR@9
+TaBB9
+aR@9
+TaR@9
+=`b@9
+T6h98
+h88`
+=`b@9
+TaR@9
+aR@9
+aR@9
+aR@9
+4`*@
+`R@9
+=`b@9
+Zaxb
+R!@'
+R!`>
+R!@=
+R!@-
+R!@7
+R!@2
+R! +
+bb@9a
+Tc"@
+bb@9c
+Tbb@9
+tB@9
+`b@9`
+cb@9!
+bb@9$
+Tcb@9
+cb@9a
+`B@9
+cb@9!
+6cb@9a
+cb@9B
+cb@9!
+@9 "
+TaZB
+TakB
+N9 |
+5#T9
+5'T9`
+TaWB
+@9 %
+@9@!
+@9  
+@9 "
+@9 "
+cBA9d
+@9sB
+@9?$
+@9?$
+T`:@
+Tcb@
+T`:@
+Tcb@
+Tcb@
+Tcb@
+T`:@
+Tcb@
+@9?$
+=!(@
+*`&@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+*Aya
+*Ay 
+*Aya
+5a*@
++Aya
+*Ay 
+*Ay 
+*Ay 
+*Aya
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+N9`9
+'Mmy"
+T+ @
+T`:@
+Ta*@
+Cy@C
+_h38
+5[kC
+TanB
+T`2@
+TanB
+9c&@
+cG9`
+C[9"
+Ta^B
+Ta^B
+B @9
+cJ9@
+M0DmK(@
+TarB
+=!8c
+cJ9`
+@9 _
+@mJ9e
+@9`?
+Rc @
+Rc @
+9hB!
+=B(@
+=B(@
+N9@F
+RubF
+5`bF
+@9 8
+@9 ?
+@9 /
+T`jC
+=!(@
+%h`8
+9Bxd
+#C9b
+#C9b
+#C9b
+=!(@
+%h`8
+9Bxd
+#C9b
+#C9b
+#C9b
+=!(@
+%h`8
+9Bxd
+#C9B
+#C9B
+#C9B
+=!(@
+%h`8
+9Bxd
+#C9B
+#C9B
+#C9B
+9Bxd
+#C9B
+#C9B
+#C9B
+5`"@
+9`&@
+y`&@
+9`&@
+9`&@
+T`"@
+5`"@
+7`*@
+9`&@
+9`&@
+9`&@
+T`"@
+T`"@
+7`"@
+2`"@
+T`*@
+T`"@
+Tx&@
+4`"@
+R`"@
+T`"@
+Tv&@
+T`"@
+R! 8
+Failed to notify timer that callback occurred
+Cannot dispatch std::unique_ptr<ROSMessageType, ROSMessageTypeDeleter> message to rclcpp::SerializedMessage
+Cannot dispatch std::shared_ptr<const ROSMessageType> message to rclcpp::SerializedMessage
+cannot dispatch rclcpp::SerializedMessage to non-rclcpp::SerializedMessage callbacks
+Cannot dispatch std::shared_ptr<ROSMessageType> message to rclcpp::SerializedMessage
+Unrecognized IntraProcessSetting value
+Unrecognized EnableTopicStatistics value
+basic_string::_M_construct null not valid
+vector::_M_realloc_insert
+setsockopt
+vector<bool>::_M_insert_aux
+invalid_iterator
+qos_overrides.
+subscription
+} for 
+ with id {
+qos policy {
+validation callback failed: 
+publisher
+head
+left_foot
+right_foot
+left_knee
+right_knee
+left_hip
+right_hip
+left_hand
+right_hand
+subscription has unexpectedly gone out of scope
+failed to dynamic cast SubscriptionIntraProcessBase to SubscriptionIntraProcessBuffer<MessageT, Alloc, Deleter>, or to SubscriptionROSMsgIntraProcessBuffer<ROSMessageType,ROSMessageTypeAllocator,ROSMessageTypeDeleter> which can happen when the publisher and subscription use different allocator types, which is not supported
+user called rclcpp::shutdown()
+controller_udp fatal error: 
+take_data
+/opt/ros/humble/include/rclcpp/rclcpp/qos_event.hpp
+do_intra_process_publish
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/intra_process_manager.hpp
+do_intra_process_publish_and_return_shared
+send_tcp_packet
+handle_tcp_packet
+tcp_session_loop
+refresh_discovery_table
+send_udp
+clear_zero_target
+publish_disable
+update_vr_ip
+ControllerUdpNode
+operator()
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/subscription_intra_process_base.hpp
+basic_string::append
+The callback passed to set_on_ready_callback is not callable.
+create UDP socket
+expected [
+] got [
+set nonblocking
+bind UDP port 
+unknown value for policy kind {
+unknown QoS policy kind
+unknown QoS policy durability value: 
+unknown QoS policy history value: 
+unknown QoS policy liveliness value: 
+unknown QoS policy reliability value: 
+unknown QosPolicyKind
+[json.exception.
+parameter '
+' has invalid type: 
+cannot compare iterators of different containers
+cannot get value
+map::at
+/statistics
+[%s] Updated vr_ip: %s -> %s
+Invalid IPv4 destination: 
+UDP send failed: %s
+rclcpp::QOSEventHandlerBase@
+ caught 
+ exception in user-provided callback for the 'on ready' callback: 
+rclcpp
+ caught unhandled exception in user-provided callback 
+for the 'on ready' callback
+rclcpp::SubscriptionIntraProcessBase@
+dispatch called on an unset AnySubscriptionCallback
+'data' is empty
+Couldn't take event info: %s
+===== teleop_manager_v2 (packages/kernelmind/apex/releases/1.1.7.4/install/marvin_teleop/lib/marvin_teleop/teleop_manager_v2)
+/lib/ld-linux-aarch64.so.1
+/ #H
+a8X1@L
+p)P<
+yqT&
+>UAsKx
+=y@ hC
+MagKf
+T5sL~
+~8g0a
+n_"fg
+W3CE
+LS?^
+9Y}h
+__cxa_finalize
+_ITM_registerTMCloneTable
+_ITM_deregisterTMCloneTable
+__gmon_start__
+rmw_qos_durability_policy_from_str
+rcl_timer_call
+g_rcutils_logging_initialized
+ros_trace_rclcpp_subscription_init
+rmw_qos_reliability_policy_to_str
+rcl_take_event
+rcl_service_init
+rcutils_logging_initialize
+ros_trace_rclcpp_timer_callback_added
+rcl_subscription_event_init
+rcl_node_get_namespace
+ros_trace_rclcpp_service_callback_added
+rmw_qos_reliability_policy_from_str
+rcl_guard_condition_get_default_options
+rcutils_get_error_string
+rcl_subscription_get_default_options
+rmw_qos_history_policy_from_str
+rcl_service_get_default_options
+rcl_publisher_event_init
+ros_trace_rclcpp_callback_register
+rcl_get_zero_initialized_service
+rcutils_logging_logger_is_enabled_for
+rcl_node_get_name
+ros_trace_rclcpp_publish
+rcutils_get_default_allocator
+rcutils_reset_error
+rcutils_log
+rcutils_get_error_state
+rcl_publisher_is_valid_except_context
+rcl_context_is_valid
+ros_trace_callback_start
+rmw_qos_durability_policy_to_str
+rcl_publisher_get_context
+rcl_get_zero_initialized_event
+rmw_qos_liveliness_policy_to_str
+rcl_send_response
+rcl_service_fini
+ros_trace_rclcpp_subscription_callback_added
+ros_trace_callback_end
+rmw_qos_liveliness_policy_from_str
+rcl_subscription_options_set_content_filter_options
+rmw_qos_history_policy_to_str
+rcl_publish
+rcl_publisher_get_default_options
+__cxa_throw
+__cxa_begin_catch
+__cxa_pure_virtual
+__cxa_allocate_exception
+__gxx_personality_v0
+__cxa_demangle
+__dynamic_cast
+__cxa_rethrow
+__cxa_end_catch
+__cxa_free_exception
+acos
+sqrt
+_Unwind_Resume
+pthread_mutex_lock
+pthread_mutex_unlock
+malloc
+memmove
+__getauxval
+__libc_start_main
+strcmp
+__cxa_atexit
+memset
+free
+system
+strlen
+getenv
+__memcpy_chk
+memcmp
+pthread_rwlock_rdlock
+abort
+stderr
+memcpy
+pthread_rwlock_unlock
+__libc_single_threaded
+fwrite
+__stack_chk_fail
+__stack_chk_guard
+libvisualization_msgs__rosidl_typesupport_cpp.so
+libmarvin_msgs__rosidl_typesupport_cpp.so
+libtf2_ros.so
+librclcpp.so
+liblibstatistics_collector.so
+libstatistics_msgs__rosidl_typesupport_cpp.so
+librcl.so
+libtracetools.so
+libament_index_cpp.so
+liborocos-kdl.so.1.5
+librmw.so
+libgeometry_msgs__rosidl_typesupport_cpp.so
+libstd_msgs__rosidl_typesupport_cpp.so
+librcutils.so
+libpinocchio_parsers.so.4.0.0
+liburdfdom_world.so.3.0
+libpinocchio_default.so.4.0.0
+libstdc++.so.6
+libm.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+_edata
+__bss_start
+__bss_start__
+__bss_end__
+__end__
+CXXABI_1.3.5
+CXXABI_1.3.9
+CXXABI_1.3
+`B]9@
+Taz@
+Taj@
+TaZ@
+TaJ@
+Ta:@
+Ta*@
+aB@9
+=  @
+< ,@
+T0 b
+T0 b
+Bm!8g
+`N @`
+cN @`
+=C@`
+^ (`
+cN @`
+Lm1(a
+5a*@
+5A+@
+Ta"@
+5c*@
+5`2@
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+Ta"@
+Ta"@
+Ta"@
+Ta2@
+Ta"@
+T`rB
+T`bC
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+TcbC9B
+Ta*@
+= (A
+3is8
+T@h`
+T h`
+5a*@
+Ta*@
+Ta.@
+Rmdb
+TmcB
+Pmb"
+"H9`"
+T`2@
+Ta:@
+Tar@
+4`>@
+TaF@
+Ta2@
+=!8c
+OB$Z
+<b,@
+an"@`
+^A(a
+T@@m
+GXAm
+SHBmC
+OA @
+^W@`
+=;t@m
+O&hAm<
+O3TCm
+8\Dm9XEm
+O`,@
+=`8`
+an"@`
+^A(a
+Am1(a
+T`2@
+Ta:@
+Tar@
+4`>@
+TaF@
+Ta2@
+Ta*@
+Ta"@
+h48t
+^))`
+T6_C
+T;kC
+("y?
+ft9`
+n49 
+bt9`
+j49 
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+TaR@
+Tt*@
+BHa8a
+Tu~A
+TurA
+TufA
+TuZA
+TuNA
+TuBA
+Tu&@
+TuBA
+TuNA
+TuZA
+Tu~A
+TufA
+h48`
+h48`
+h48`
+h48!@
+@h48 
+ha8 
+@9`:
+`ha8
+T`>H
+Ta:@
+Tar@
+4`>@
+TaF@
+Ta2@
+T`2@
+Ta:@
+Tar@
+4`>@
+TaF@
+Ta2@
+T!#@
+T!'@
+T!O@
+T%_@
+T o@
+< W@
+T!_@
+T!O@
+T!'@
+<E|2
+T@$@
+<AD@
+<K @
+T@L@
+T@\@
+T@l@
+D9JA
+TA @
+TP a
+TP a
+JD9b
+< ,@
+an"@`
+^A(a
+RD9u
+^ (`
+cN @`
+Mm0(a
+RD9!
+T`R@
+Th*@
+ThJ@
+T`ZA
+ThZA
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+TcBG9
+Rc @
+TcBG9
+TcBG9
+TcBG9
+TcBG9
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Ta:@
+Ta*@
+T`zb
+T`zb
+T`"@
+TD @
+Ta*@
+BHa8a
+Tu~H
+TuZH
+TuNH
+TuBH
+Tu6H
+TufE
+TufE
+BM9@
+Ta~D
+TanD
+Ta^D
+TaND
+Ta>D
+Ta.D
+T`zb
+T`zb
+T`zb
+T`zb
+Ha8b
+*ctG
+5`jX
+ct9`
+gt9@
+@9 "
+@9 "
+@9 "
+@9@!
+*ctG
+Tzn@
+T@kb
+TDka8"
+TEkb8$
+TEkd8"
+TEkb8$
+TEkd8"
+TDkb8!
+TBka8
+h!8sB
+T`V@
+Bka8
+h!8!
+ka8"
+kb8$
+kd8"
+h$8_
+kb8$
+kd8"
+h$8_
+kb8!
+h"8?
+h!8sB
+h!8!
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+Xvxa
+!X`x`
+@L`B
+!X`xc
+="!@
+TwfE
+=aB9
+T7kR
+ka8"
+kb8#
+kc8"
+h#8_
+kb8#
+kc8"
+h#8_
+kb8!
+h"8?
+h!88k^
+T`&H
+T`.H
+TwfE
+h!8!
+@9@\
+@9 =
+@9@@
+@9`,
+=A @
+Cm` @
+OB,@
+<a @
+OB8@
+=` @
+<a,@
+ODD@
+<` @
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+b#9xv
+p"yBH
+=!(@
+@9 L
+ @M9`
+T`:@
+Ta*@
+#pt9D
+44tt9
+FD93
+VD9S
+m`8c
+TB8b
+`N @`
+cN @`
+9`b_9
+5`f_9
+5`j_9
+5`n_9 
+5`v_9
+5`z_9@
+5`~_9
+H9`b
+H9`f
+H9`j
+H9`n
+H9`r
+H9`v
+H9`z
+H9`~
+^ (`
+cN @`
+T  @
+T $@
+T (@
+T ,@
+T 0@
+T 4@
+*"y?
+"039
+?("y_
+nF,@
+nH @
+SHCm
+^g@`
+L@m("E
+d`Amr
+4\Am
+;h@m
+YL@m("E
+VTAmc
+_("y?
+jt9a
+zt9v
+nt9a
+~t9v
+5`j_9 
+ st9
+58wt9
+5afD
+4`b_9
+4xf_9`j
+6`x`
+OiNW
+OyRW
+=uZW
+=s^W
+Ow6W
+Os~W
+T`j_9 
+FD9@
+8wt9
+=$ @
+CmB @
+=@ @
+O#8@
+=@ @
+=B,@
+O%D@
+=@ @
+vt9`
+*"y?
+vt9`
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+#C9b
+#C9b
+#C9b
+=!(@
+%h`8
+9Bxd
+#C9b
+#C9b
+#C9b
+Failed to notify timer that callback occurred
+Cannot dispatch std::unique_ptr<ROSMessageType, ROSMessageTypeDeleter> message to rclcpp::SerializedMessage
+Cannot dispatch std::shared_ptr<const ROSMessageType> message to rclcpp::SerializedMessage
+cannot dispatch rclcpp::SerializedMessage to non-rclcpp::SerializedMessage callbacks
+Cannot dispatch std::shared_ptr<ROSMessageType> message to rclcpp::SerializedMessage
+Unrecognized IntraProcessSetting value
+Unrecognized EnableTopicStatistics value
+basic_string::_M_construct null not valid
+qos_overrides.
+subscription
+} for 
+ with id {
+qos policy {
+validation callback failed: 
+publisher
+subscription has unexpectedly gone out of scope
+failed to dynamic cast SubscriptionIntraProcessBase to SubscriptionIntraProcessBuffer<MessageT, Alloc, Deleter>, or to SubscriptionROSMsgIntraProcessBuffer<ROSMessageType,ROSMessageTypeAllocator,ROSMessageTypeDeleter> which can happen when the publisher and subscription use different allocator types, which is not supported
+Teleop license rejected: 
+Teleop license verified
+user called rclcpp::shutdown()
+/sys/firmware/devicetree/base/serial-number
+/proc/device-tree/serial-number
+/sys/devices/soc0/serial_number
+send_response
+/opt/ros/humble/include/rclcpp/rclcpp/service.hpp
+take_data
+/opt/ros/humble/include/rclcpp/rclcpp/qos_event.hpp
+operator()
+do_intra_process_publish
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/intra_process_manager.hpp
+do_intra_process_publish_and_return_shared
+pin_init
+hook_right
+hook_left
+update_teleop_hook_state
+set_body_pose_mode_callback
+set_teleop_mode_callback
+calibrate_neck_head_to_torso
+invalidate_neck_head_state
+vr_connected_callback
+enable_release_observed
+pose_callbackR
+pose_callbackL
+joint_feedback_callback
+Pilot_arm_node
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/subscription_intra_process_base.hpp
+The callback passed to set_on_ready_callback is not callable.
+non-finite robot feedback
+robot joint feedback reset to zero
+robot arm feedback frozen while reporting motion
+valid
+basic_string::append
+expected [
+] got [
+unknown value for policy kind {
+unknown QoS policy kind
+unknown QoS policy durability value: 
+===== qp_controller (packages/kernelmind/apex/releases/1.1.7.4/install/marvin_qp_controller/lib/marvin_qp_controller/qp_controller)
+/lib/ld-linux-aarch64.so.1
+KPg-
+@@A<
+k) g1E
+@)a 
+HA@J
+8g0*
++)6mEH
+9Y}o_"f0D
+LSfY
+,,MZ
+jC<*
+h;C6
+Hx@ hg
+erKx
+z^LS)g
+\?vr
+#vT<
+U5sLKm
+IagKfK
+xqT&
+rmw_qos_durability_policy_from_str
+rcl_timer_call
+g_rcutils_logging_initialized
+ros_trace_rclcpp_subscription_init
+rmw_qos_reliability_policy_to_str
+rcl_take_event
+rcl_service_init
+rcutils_logging_initialize
+ros_trace_rclcpp_timer_callback_added
+rcl_subscription_event_init
+rcl_node_get_namespace
+ros_trace_rclcpp_service_callback_added
+rmw_qos_reliability_policy_from_str
+rcl_guard_condition_get_default_options
+rcutils_get_error_string
+rcl_subscription_get_default_options
+rmw_qos_history_policy_from_str
+rcl_service_get_default_options
+rcl_publisher_event_init
+ros_trace_rclcpp_callback_register
+rcl_get_zero_initialized_service
+rcutils_logging_logger_is_enabled_for
+rcl_node_get_name
+ros_trace_rclcpp_publish
+rcutils_get_default_allocator
+rcutils_reset_error
+rcutils_log
+rcutils_get_error_state
+rcl_publisher_is_valid_except_context
+rcl_context_is_valid
+ros_trace_callback_start
+rmw_qos_durability_policy_to_str
+rcl_publisher_get_context
+rcl_get_zero_initialized_event
+rmw_qos_liveliness_policy_to_str
+rcl_send_response
+rcl_service_fini
+ros_trace_rclcpp_subscription_callback_added
+_ITM_deregisterTMCloneTable
+ros_trace_callback_end
+rmw_qos_liveliness_policy_from_str
+rcl_subscription_options_set_content_filter_options
+rmw_qos_history_policy_to_str
+rcl_publish
+__gmon_start__
+rcl_publisher_get_default_options
+_ITM_registerTMCloneTable
+__cxa_finalize
+__cxa_guard_acquire
+__cxa_throw
+__cxa_begin_catch
+__cxa_guard_abort
+__cxa_pure_virtual
+__cxa_guard_release
+__cxa_allocate_exception
+__gxx_personality_v0
+__cxa_demangle
+__cxa_bad_cast
+__dynamic_cast
+__cxa_rethrow
+__cxa_end_catch
+__cxa_free_exception
+hypot
+sqrt
+atan2
+sincos
+_Unwind_Resume
+pthread_mutex_lock
+strchr
+pthread_mutex_unlock
+malloc
+memmove
+__getauxval
+__libc_start_main
+strcmp
+localeconv
+__cxa_atexit
+strtod
+memset
+strtoull
+vsnprintf
+__snprintf_chk
+free
+strlen
+getenv
+__memcpy_chk
+memcmp
+pthread_rwlock_rdlock
+stderr
+memcpy
+pthread_rwlock_unlock
+__libc_single_threaded
+__errno_location
+fwrite
+__stack_chk_fail
+calloc
+strtoll
+__stack_chk_guard
+librclcpp.so
+libstd_srvs__rosidl_typesupport_cpp.so
+libnav_msgs__rosidl_typesupport_cpp.so
+libvisualization_msgs__rosidl_typesupport_cpp.so
+libmarvin_msgs__rosidl_typesupport_cpp.so
+libyaml-cpp.so.0.7
+liblibstatistics_collector.so
+librcl.so
+libament_index_cpp.so
+libstatistics_msgs__rosidl_typesupport_cpp.so
+libtracetools.so
+librmw.so
+libsensor_msgs__rosidl_typesupport_cpp.so
+libgeometry_msgs__rosidl_typesupport_cpp.so
+libstd_msgs__rosidl_typesupport_cpp.so
+librcutils.so
+libpinocchio_parsers.so.4.0.0
+liburdfdom_world.so.3.0
+libpinocchio_default.so.4.0.0
+libcoal.so.3.0.3
+libstdc++.so.6
+libm.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+_edata
+__bss_start
+__bss_start__
+__bss_end__
+__end__
+CXXABI_1.3.5
+CXXABI_1.3.9
+CXXABI_1.3
+_h#80
+ `?9
+`N @`
+Bm@(b
+`N @`
+cN @`
+=C@`
+h48t
+h48t
+?h 8
+ZJ9 
+=B8`
+bJ9`
+^J9@
+@9P c
+a*@9 
+=  @
+< ,@
+C @9
+4C$@9
+nX\@
+nWh@
+NTt@
+ne@`
+O" @
+= $@
+=  @
+< ,@
+<" @
+<2,@
+<h@m"
+=" @
+`"@9 
+<" @
+4`*@9
+<2,@
+<h@m"
+=" @
+=bR@
+= A`
+=!8`
+aB@9
+=  @
+< ,@
+`N @`
+cN @`
+=C@`
+Tz{ 
+Tz{ 
+5`JC
+T`JC
+O!HG
+h88@
+O!HG
+h88@
+5a*@
+Ta"@
+5c*@
+5`2@
+Ta&@
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+`@9B
+Ta"@
+Ta"@
+Ta"@
+Ta2@
+Ta"@
+5a*@
+5a*@
+5a*@
+TcbC9
+Ta*@
+SIs8@I`8
+3is8
+R!@,
+R!@,
+R!@.
+T@h`
+T h`
+R!`-
+T`6A
+Ta:@
+Ta.@
+5a*@
+Ta*@
+"H9`"
+Tav@
+TaJ@
+Ta:@
+Ta*@
+`-9 
+@`i9
+`@9@
+T`zc
+T`zc
+T`zd
+T`zd
+T)=@
+@9aB
+h48!
+T6_C
+TaR@
+A`;9
+cBF9b
+cBF9b
+cBF9b
+cBF9b
+cBF9b
+cBF9b
+cBF9b
+>Z9C
+jw9`
+vw9u
+jw9`
+`@9D
+N79 
+T`JC
+`@9D
+BZ9`
+Jw9 
+4`JC
+T`JC
+rt9d
+@9!@=
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+6ahb
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+Tt*@
+T!#@
+T!'@
+T!O@
+T%_@
+T o@
+< W@
+T!_@
+T!O@
+T!'@
+<E|2
+T@$@
+<AD@
+<K @
+T@L@
+T@\@
+T@l@
+D9JA
+TA @
+TP a
+TP a
+Tu2@
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9B
+cBG9B
+cBG9
+cBG9B
+cBG9B
+cBG9B 4
+cBG9B
+cBG9B /
+cBG9B
+Gm!(c
+=`"@
+<`.@
+@9aB
+h68s
+@9aB
+h58s
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Ta:@
+Ta*@
+cBG9
+cBG9
+cBG9
+@9aB
+h58s
+T`"@
+TD @
+Ta*@
+BHa8a
+BHa8a
+T`zb
+T`zb
+BHa8a
+Tu~A
+TurA
+TufA
+TuZA
+TuNA
+TuBA
+Tu&@
+TuBA
+TuNA
+TuZA
+Tu~A
+TufA
+BHa8a
+Tu~H
+TuZH
+TuNH
+TuBH
+Tu6H
+TufE
+TufE
+Ta:@
+Ta*@
+TaZ@
+5`"X
+Q8 8
+@`@9
+@`@9
+@`@9
+Ta~C
+TanC
+TaBC
+Ta2C
+Ta"C
+TarB
+TabB
+TaRB
+TaBB
+Ta2B
+Ta"B
+vbZ9
+4vnZ9v(
+Rc@8
+Xaxa
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+5a*@
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+Rc @
+Rc @
+Rc @
+T`:@
+Ta*@
+Rc @
+89  
+y_k)9
+_c-9
+_s49
+_3;9
+_G;9
+8_3=9_
+_C y
+@?Z9
+@k79!
+@s49
+@{79
+@st9` 
+T '@
+T 7@
+4 7@
+A#Z9
+=B(@
+=B(@
+=B(@
+=!(@
+@?Z9 
+@ha8
+TAst9?
+@B9`
+4`BX
+4`6X
+!`@9A
+!`@9A
+!`@9A
+!`@9A
+T`:@
+Ta*@
+B@@9
+:h68s
+T6h58
+6h58
+~P `
+Ta?V
+C@ yC
+b-9@
+T`JC
+F{9!
+"@J9
+$DJ9
+Aam9
+RAa-9
+TqA@9
+A@9#
+5!|@
+5#PJ9
+5#TJ9q
+5!|@
+Eqt9
+5#XJ9
+rt9?
+T`JC
+~79_
+T`:V
+)`JC
+R`JC
+)`JC
+`@9d
+T`JC
+!c@9
+`@9A
+b@9@
+4`JC
+!`@9a
+d79 `@9
+'Emq
+/(A`
+T !k
+@9 ,
+!`@9
+/IA`
+6@x`
+aN`j
+6!|@
+`@9A
+W79 
+&Z9A
+/`rV
+~0 b
+TavV
+*c@'
+4aJo
+"0=9U
+4`2U
+bi9@
+f)9|
+qzJC
+!`@9
+6Z9@
+Bw9`
+CB9 
+CB9`
+f@mP@`
+OB(e
+CI9@
+CI9@
+CU9`
+CF9`
+ @9a
+gNmf
+WOmF
+_PmE
+Of*f
+5yJC
+T`8b
+5`zZ9xb
+#@99
+^ (`
+n#(@
+^ (`
+n#4@
+^ (`
+4azW
+:Z9a
+@9 V
+DJ9`
+B{9`
+T`.V
+ @9 
+ @9@
+4`rW
+Zw9 @J9"DJ9
+"PJ9
+BTJ9
+BXJ9
+@9`T
+@9a;
+B@J9!
+BDJ9j
+bHJ9
+===== ik_request_mux (packages/kernelmind/apex/releases/1.1.7.4/install/marvin_qp_controller/lib/marvin_qp_controller/ik_request_mux)
+/lib/ld-linux-aarch64.so.1
+/ #H
+p)P4
+F$5)
+yqT&
+>UAsKx
+=y@ hC
+MagKf
+T5sL1$w
+#~8g0
+yo_"fX
+W3Omf
+LS?^
+G.yz
+9Y}$
+rmw_qos_durability_policy_from_str
+rcl_timer_call
+g_rcutils_logging_initialized
+ros_trace_rclcpp_subscription_init
+rmw_qos_reliability_policy_to_str
+rcl_take_event
+rcl_service_init
+rcutils_logging_initialize
+ros_trace_rclcpp_timer_callback_added
+rcl_subscription_event_init
+rcl_node_get_namespace
+ros_trace_rclcpp_service_callback_added
+rmw_qos_reliability_policy_from_str
+rcl_guard_condition_get_default_options
+rcutils_get_error_string
+rcl_subscription_get_default_options
+rmw_qos_history_policy_from_str
+rcl_service_get_default_options
+rcl_publisher_event_init
+ros_trace_rclcpp_callback_register
+rcl_get_zero_initialized_service
+rcutils_logging_logger_is_enabled_for
+rcl_node_get_name
+ros_trace_rclcpp_publish
+rcutils_get_default_allocator
+rcutils_reset_error
+rcutils_log
+rcutils_get_error_state
+rcl_publisher_is_valid_except_context
+rcl_context_is_valid
+ros_trace_callback_start
+rmw_qos_durability_policy_to_str
+rcl_publisher_get_context
+rcl_get_zero_initialized_event
+rmw_qos_liveliness_policy_to_str
+rcl_send_response
+rcl_service_fini
+ros_trace_rclcpp_subscription_callback_added
+_ITM_deregisterTMCloneTable
+ros_trace_callback_end
+rmw_qos_liveliness_policy_from_str
+rcl_subscription_options_set_content_filter_options
+rmw_qos_history_policy_to_str
+rcl_publish
+__gmon_start__
+rcl_publisher_get_default_options
+_ITM_registerTMCloneTable
+__cxa_finalize
+__cxa_throw
+__cxa_begin_catch
+__cxa_pure_virtual
+__cxa_allocate_exception
+__gxx_personality_v0
+__cxa_demangle
+__dynamic_cast
+__cxa_rethrow
+__cxa_end_catch
+__cxa_free_exception
+_Unwind_Resume
+pthread_mutex_lock
+pthread_mutex_unlock
+memmove
+__getauxval
+__libc_start_main
+strcmp
+localeconv
+__cxa_atexit
+strtod
+memset
+strtoull
+__snprintf_chk
+free
+strlen
+memcmp
+pthread_rwlock_rdlock
+abort
+stderr
+memcpy
+pthread_rwlock_unlock
+__libc_single_threaded
+__errno_location
+fwrite
+__stack_chk_fail
+strtoll
+__stack_chk_guard
+librclcpp.so
+libmarvin_msgs__rosidl_typesupport_cpp.so
+liblibstatistics_collector.so
+librcl.so
+libstatistics_msgs__rosidl_typesupport_cpp.so
+libtracetools.so
+librmw.so
+libstd_msgs__rosidl_typesupport_cpp.so
+librcutils.so
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+CXXABI_1.3.9
+CXXABI_1.3
+CXXABI_1.3.5
+aB@9
+j98`
+@9B@
+A9`"
+A9`#
+A9@#
+A9 #
+h88@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+Ta"@
+Ta&@
+5c*@
+5`2@
+5`R@
+T6h58t
+6h58t
+Ta"@
+Ta"@
+Ta"@
+Ta2@
+Ta"@
+Ta*@
+TcbC9b
+TcbC9b
+3is8
+ha8!
+H#8c
+Sis8
+Ta*@
+Ta.@
+H"8B
+H$8?
+Ti98
+Ta:A
+5a*@
+6ahb
+TaR@
+T`BL9
+TaRA
+9`rA
+T|ZA
+TaRA
+T|ZA
+@9B@
+T"k<
+T  @9`"
+3eke8f
+hd8S
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h:8Z
+h 8M
+h 8F
+h:8Z
+h 8>
+h!8C
+h:8Z
+h:8Z
+_8jr
+R h58t
+R h58t
+T`n@
+Tu2@
+Rc @
+Rc @
+cBG9
+Rc @
+@9sB
+Tcb@
+Rs:@
+Rc @
+Ta:@
+Ta*@
+Tb"@9
+Tb:@
+Tcb@
+cA98
+T`"@
+TD @
+Ta*@
+A)N~@
+ha8B
+T&}@
+T!}@
+hd8%
+hf8'
+h&8_
+*a2A
+*a2A
+*a2A
+T![B
+cB9$
+9"'@
+@9B@
+@9sB
+@9B@
+@9c@
+@9B@
+@9c@
+k;8@
+@9B@
+@9c@
+@9sB
+k;8@
+@9B@
+@9c@
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+=`b@9
+h88|
+h:8@
+`R@9
+TaR@9
+TaBB9
+aR@9
+TaR@9
+=`b@9
+T6h98
+h88`
+=`b@9
+TaR@9
+aR@9
+aR@9
+aR@9
+4`*@
+`R@9
+=`b@9
+Zaxb
+R!`5
+R!@4
+R! >
+R!@$
+R!`:
+R! 9
+R!`?
+R!@.
+R!@)
+R! "
+bb@9a
+Tc"@
+bb@9c
+Tbb@9
+tB@9
+`b@9`
+cb@9!
+bb@9$
+Tcb@9
+cb@9a
+`B@9
+cb@9!
+6cb@9a
+cb@9B
+cb@9!
+h38c
+T`:@
+Tcb@
+T`:@
+Tcb@
+B9@t
+Tcb@
+Tcb@
+B9 d
+T`:@
+Tcb@
+Tcb@
+@9?$
+T|jA
+TxfA
+TxfA
+@9`#
+#E9!
+#E9sB 
+#E9sB 
+=!(@
+=!(@
+=!(@
+=!(@
+@9a"
+@9a"
+Rc @
+C_9@
+h88@
+H"8B
+hv8 
+h88v
+@9 /
+*c 1
+T`:@
+Ta*@
+B@@9
+:h68s
+T6h58
+6h58
+ah`8
+9`CB
+9`CB
+@9`9
+Q9`$
+hx8!
+4`SB
+@zkP
+#@9@
+@8XR
+cC9z
+@8.Q
+@9B@
+=!(@
+%h`8
+9Bxd
+#C9b
+#C9b
+#C9b
+Failed to notify timer that callback occurred
+Cannot dispatch std::unique_ptr<ROSMessageType, ROSMessageTypeDeleter> message to rclcpp::SerializedMessage
+Cannot dispatch std::shared_ptr<const ROSMessageType> message to rclcpp::SerializedMessage
+cannot dispatch rclcpp::SerializedMessage to non-rclcpp::SerializedMessage callbacks
+Cannot dispatch std::shared_ptr<ROSMessageType> message to rclcpp::SerializedMessage
+basic_string::_M_construct null not valid
+vector::_M_realloc_insert
+vector<bool>::_M_insert_aux
+invalid_iterator
+type_error
+qos_overrides.
+publisher
+} for 
+ with id {
+qos policy {
+validation callback failed: 
+subscription has unexpectedly gone out of scope
+failed to dynamic cast SubscriptionIntraProcessBase to SubscriptionIntraProcessBuffer<MessageT, Alloc, Deleter>, or to SubscriptionROSMsgIntraProcessBuffer<ROSMessageType,ROSMessageTypeAllocator,ROSMessageTypeDeleter> which can happen when the publisher and subscription use different allocator types, which is not supported
+user called rclcpp::shutdown()
+send_response
+/opt/ros/humble/include/rclcpp/rclcpp/service.hpp
+take_data
+/opt/ros/humble/include/rclcpp/rclcpp/qos_event.hpp
+operator()
+do_intra_process_publish
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/intra_process_manager.hpp
+do_intra_process_publish_and_return_shared
+handle_switch_request
+/home/nvidia/gento_apex_package/src/Apex_Deploy/robot_node/marvin_qp_controller/src/ik_request_mux_node.cpp
+trace_switch_result
+IkRequestMuxNode
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/subscription_intra_process_base.hpp
+basic_string::append
+The callback passed to set_on_ready_callback is not callable.
+expected [
+] got [
+unknown QoS policy durability value: 
+unknown QoS policy history value: 
+unknown QoS policy liveliness value: 
+unknown QoS policy reliability value: 
+unknown QosPolicyKind
+parameter '
+' has invalid type: 
+[json.exception.
+unknown value for policy kind {
+unknown QoS policy kind
+true
+false
+[control_trace] event=ik_switch_result service=%s %s success=%s old_source=%zu new_source=%zu(%s) changed=%s returned_code=%lld message='%s'
+rclcpp::QOSEventHandlerBase@
+ caught 
+ exception in user-provided callback for the 'on ready' callback: 
+rclcpp
+ caught unhandled exception in user-provided callback 
+for the 'on ready' callback
+rclcpp::SubscriptionIntraProcessBase@
+dispatch called on an unset AnySubscriptionCallback
+'data' is empty
+Couldn't take event info: %s
+vector::_M_default_append
+failed to publish message
+out_of_range
+null
+object
+array
+string
+boolean
+binary
+discarded
+number
+map::at
+cannot use at() with 
+key '
+' not found
+parse_error
+parse error
+ at line 
+, column 
+vector::reserve
+\u%04x
+\u%04x\u%04x
+invalid UTF-8 byte at index 
+: 0x
+incomplete UTF-8 string; last byte: 0x
+\ufffd
+<U+%.4X>
+<uninitialized>
+true literal
+false literal
+null literal
+string literal
+number literal
+unknown token
+end of input
+'[', '{', or a literal
+<parse error>
+syntax error 
+while parsing 
+; last read: '
+unexpected 
+; expected 
+input node_base cannot be null
+input node_timers cannot be null
+timer period cannot be negative
+timer period must be less than std::chrono::nanoseconds::max()
+cannot create object from initializer list
+cannot create std::vector larger than max_size()
+iterator does not fit current value
+iterator out of range
+cannot use erase() with 
+cannot get value
+type must be string, but is 
+type must be number, but is 
+excessive array size: 
+"bytes": [
+"subtype": 
+{"bytes":[
+],"subtype":
+null}
+<discarded>
+invalid string: ill-formed UTF-8 byte
+invalid number; expected digit after '-'
+invalid number; expected digit after '.'
+invalid number; expected '+', '-', or digit after exponent
+invalid number; expected digit after exponent sign
+invalid string: control character U+000A (LF) must be escaped to \u000A or \n
+invalid string: missing closing quote
+invalid string: '\u' must be followed by 4 hex digits
+invalid string: surrogate U+D800..U+DBFF must be followed by U+DC00..U+DFFF
+invalid string: surrogate U+DC00..U+DFFF must follow U+D800..U+DBFF
+invalid string: forbidden character after backslash
+invalid string: control character U+0000 (NUL) must be escaped to \u0000
+invalid string: control character U+0001 (SOH) must be escaped to \u0001
+invalid string: control character U+0002 (STX) must be escaped to \u0002
+invalid string: control character U+0003 (ETX) must be escaped to \u0003
+invalid string: control character U+0004 (EOT) must be escaped to \u0004
+invalid string: control character U+0005 (ENQ) must be escaped to \u0005
+invalid string: control character U+0006 (ACK) must be escaped to \u0006
+invalid string: control character U+0007 (BEL) must be escaped to \u0007
+invalid string: control character U+0008 (BS) must be escaped to \u0008 or \b
+invalid string: control character U+0009 (HT) must be escaped to \u0009 or \t
+invalid string: control character U+000B (VT) must be escaped to \u000B
+invalid string: control character U+000C (FF) must be escaped to \u000C or \f
+invalid string: control character U+000D (CR) must be escaped to \u000D or \r
+invalid string: control character U+000E (SO) must be escaped to \u000E
+invalid string: control character U+000F (SI) must be escaped to \u000F
+invalid string: control character U+0010 (DLE) must be escaped to \u0010
+invalid string: control character U+0011 (DC1) must be escaped to \u0011
+invalid string: control character U+0012 (DC2) must be escaped to \u0012
+invalid string: control character U+0013 (DC3) must be escaped to \u0013
+invalid string: control character U+0014 (DC4) must be escaped to \u0014
+invalid string: control character U+0015 (NAK) must be escaped to \u0015
+invalid string: control character U+0016 (SYN) must be escaped to \u0016
+invalid string: control character U+0017 (ETB) must be escaped to \u0017
+invalid string: control character U+0018 (CAN) must be escaped to \u0018
+invalid string: control character U+0019 (EM) must be escaped to \u0019
+invalid string: control character U+001A (SUB) must be escaped to \u001A
+invalid string: control character U+001B (ESC) must be escaped to \u001B
+invalid string: control character U+001C (FS) must be escaped to \u001C
+invalid string: control character U+001D (GS) must be escaped to \u001D
+invalid string: control character U+001E (RS) must be escaped to \u001E
+invalid string: control character U+001F (US) must be escaped to \u001F
+invalid BOM; must be 0xEF 0xBB 0xBF if given
+invalid comment; missing closing '*/'
+invalid comment; expecting '/' or '*' after '/'
+invalid literal
+object key
+object separator
+number overflow parsing '
+value
+Calling do_intra_process_publish for invalid or no longer existing publisher id
+vector::_M_range_insert
+intra process publish called after destruction of intra process manager
+cannot publish msg which is a null pointer
+epoch
+revision
+source
+Error in destruction of rcl service handle: %s
+could not create service
+std::get: wrong index for variant
+Failed to initialize event
+Type support handle unexpectedly nullptr
+Unrecognized IntraProcessBufferType value
+capacity must be a positive, non-zero value
+unexpected request without any callback set
+failed to send response to %s (timeout): %s
+failed to send response
+Unrecognized EnableTopicStatistics value
+topic_stats_options.publish_period must be greater than 0, specified value of 
+publisher pointer is nullptr
+subscription
+ik_request_mux
+source_names
+idle
+teleop
+replay
+source_topics
+control/ik_request/vr
+control/ik_request/vla
+control/ik_request/replay
+output_topic
+control/ik_request
+switch_service
+control/ik_request_mux/select
+set_ik_input_service
+control/set_ik_input
+publish_cached_on_switch
+clear_target_cache_on_switch
+publish_disable_on_switch
+active_source
+source_
+Invalid initial active_source %d, falling back to 1 (teleop)
+info/ik_request_mux/active_source
+/statistics
+info/ik_request_mux/selection
+/session
+ik_request_mux ready: set_ik_input / %s -> 0=idle 1=teleop 2=vla 3=replay (active %zu '%s'), output '%s'
+writer_guid=unavailable request_seq=unavailable
+writer_guid=
+ request_seq=
+[control_trace] event=ik_switch_request service=%s %s data=%lld normalized_source=%d old_source=%zu(%s)
+Invalid source. Valid range is 0..
+. Active source remains 
+Active IK request source set to 
+0123456789abcdef
+owner
+Invalid session owner or source
+acquire
+deadline_ns
+Expired request or input source session already owned
+release
+Session superseded; current selection preserved
+Unknown session operation
+Unrecognized IntraProcessSetting value
+intraprocess communication on topic '
+' allowed only with keep last history qos policy
+' is not allowed with a zero qos history depth value
+intraprocess communication allowed only with volatile durability
+failed to set content_filter_options
+' is not allowed with 0 depth qos policy
+St24_Weak_result_type_memfunIM16IkRequestMuxNodeFvSt10shared_ptrI16rmw_request_id_sES1_IN11marvin_msgs3srv12Int_Request_ISaIvEEEES1_INS5_13Int_Response_IS7_EEEELb1EE
+St14default_deleteIN6rclcpp17SerializedMessageEE
+ZN6rclcpp12SubscriptionIN11marvin_msgs3msg10IKRequest_ISaIvEEES4_S5_S5_NS_23message_memory_strategy21MessageMemoryStrategyIS5_S4_EEE21handle_loaned_messageEPvRKNS_11MessageInfoEEUlPS5_E_
+St11_Mutex_baseILN9__gnu_cxx12_Lock_policyE2EE
+St23enable_shared_from_thisIN6rclcpp7ServiceIN11marvin_msgs3srv11JsonCommandEEEE
+FvRKSt10shared_ptrIKN11marvin_msgs3msg10IKRequest_ISaIvEEEEE
+FvSt10shared_ptrIN11marvin_msgs3srv12Int_Request_ISaIvEEEES_INS1_13Int_Response_IS3_EEEE
+FvSt10shared_ptrI16rmw_request_id_sES_IN11marvin_msgs3srv12Int_Request_ISaIvEEEES_INS3_13Int_Response_IS5_EEEE
+St23enable_shared_from_thisIN6rclcpp7ServiceIN11marvin_msgs3srv3IntEEEE
+FvSt10shared_ptrI16rmw_request_id_sES_IN11marvin_msgs3srv12Int_Request_ISaIvEEEEE
+FvSt10shared_ptrIN6rclcpp7ServiceIN11marvin_msgs3srv3IntEEEES_I16rmw_request_id_sES_INS3_12Int_Request_ISaIvEEEEE
+FvSt10shared_ptrIN11marvin_msgs3srv20JsonCommand_Request_ISaIvEEEES_INS1_21JsonCommand_Response_IS3_EEEE
+FvSt10shared_ptrI16rmw_request_id_sES_IN11marvin_msgs3srv20JsonCommand_Request_ISaIvEEEES_INS3_21JsonCommand_Response_IS5_EEEE
+FvSt10shared_ptrI16rmw_request_id_sES_IN11marvin_msgs3srv20JsonCommand_Request_ISaIvEEEEE
+FvSt10shared_ptrIN6rclcpp7ServiceIN11marvin_msgs3srv11JsonCommandEEEES_I16rmw_request_id_sES_INS3_20JsonCommand_Request_ISaIvEEEEE
+FvRKN11marvin_msgs3msg10IKRequest_ISaIvEEEE
+===== joint_cmd_mux (packages/kernelmind/apex/releases/1.1.7.4/install/marvin_qp_controller/lib/marvin_qp_controller/joint_cmd_mux)
+/lib/ld-linux-aarch64.so.1
+F$5)
+yqT&
+>UAsKx
+=y@ hC
+MagKf
+T5sL1$w
+#~8g0
+yo_"fX
+W3Omf
+LS?^
+G.yz
+9Y}$
+rmw_qos_durability_policy_from_str
+rcl_timer_call
+g_rcutils_logging_initialized
+ros_trace_rclcpp_subscription_init
+rmw_qos_reliability_policy_to_str
+rcl_take_event
+rcl_service_init
+rcutils_logging_initialize
+ros_trace_rclcpp_timer_callback_added
+rcl_subscription_event_init
+rcl_node_get_namespace
+ros_trace_rclcpp_service_callback_added
+rmw_qos_reliability_policy_from_str
+rcl_guard_condition_get_default_options
+rcutils_get_error_string
+rcl_subscription_get_default_options
+rmw_qos_history_policy_from_str
+rcl_service_get_default_options
+rcl_publisher_event_init
+ros_trace_rclcpp_callback_register
+rcl_get_zero_initialized_service
+rcutils_logging_logger_is_enabled_for
+rcl_node_get_name
+ros_trace_rclcpp_publish
+rcutils_get_default_allocator
+rcutils_reset_error
+rcutils_log
+rcutils_get_error_state
+rcl_publisher_is_valid_except_context
+rcl_context_is_valid
+ros_trace_callback_start
+rmw_qos_durability_policy_to_str
+rcl_publisher_get_context
+rcl_get_zero_initialized_event
+rmw_qos_liveliness_policy_to_str
+rcl_send_response
+rcl_service_fini
+ros_trace_rclcpp_subscription_callback_added
+_ITM_deregisterTMCloneTable
+ros_trace_callback_end
+rmw_qos_liveliness_policy_from_str
+rcl_subscription_options_set_content_filter_options
+rmw_qos_history_policy_to_str
+rcl_publish
+__gmon_start__
+rcl_publisher_get_default_options
+_ITM_registerTMCloneTable
+__cxa_finalize
+__cxa_throw
+__cxa_begin_catch
+__cxa_pure_virtual
+__cxa_allocate_exception
+__gxx_personality_v0
+__cxa_demangle
+__dynamic_cast
+__cxa_rethrow
+__cxa_end_catch
+__cxa_free_exception
+_Unwind_Resume
+pthread_mutex_lock
+pthread_mutex_unlock
+memmove
+__getauxval
+__libc_start_main
+strcmp
+__cxa_atexit
+memset
+free
+strlen
+pthread_rwlock_rdlock
+abort
+stderr
+memcpy
+pthread_rwlock_unlock
+__libc_single_threaded
+fwrite
+__stack_chk_fail
+__stack_chk_guard
+librclcpp.so
+libmarvin_msgs__rosidl_typesupport_cpp.so
+liblibstatistics_collector.so
+librcl.so
+libstatistics_msgs__rosidl_typesupport_cpp.so
+libtracetools.so
+librmw.so
+libsensor_msgs__rosidl_typesupport_cpp.so
+libstd_msgs__rosidl_typesupport_cpp.so
+librcutils.so
+libstdc++.so.6
+libgcc_s.so.1
+libc.so.6
+ld-linux-aarch64.so.1
+CXXABI_1.3.9
+CXXABI_1.3
+CXXABI_1.3.5
+`bT9@
+aB@9
+c*"9cN$9
+`bf9
+D9a9
+#F9c"(
+9bB(
+5`:E
+Z$9{
+`"B9
+4`*@
+Ta2@
+CG9 
+#F9 
+#F9 
+=`"B9 
+i9c"(
+#F9a
+CG9!
+Z$9{
+9`*@
+[9`B
+5A+@
+Ta"@
+5c*@
+5`2@
+a"C9b
+5`:@
+D9bB
+5`n@
+a"C9b
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+5`R@
+Ta"@
+Ta"@
+Ta"@
+Ta2@
+Ta"@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+TcbC9
+Ta*@
+SIs8@I`8
+T)!=
+3is8
+5a*@
+Ta*@
+Ta.@
+T@h`
+T h`
+4`n@
+Tav@
+`"C9 
+4`:@
+TaB@
+B@@9
+:h68s
+T6h58
+6h58
+H"8B
+hs8!
+@i98
+4`n@
+Tav@
+a"C9!
+4`:@
+TaB@
+= X@
+=@X@
+bRd9!
+cVd9
+@9 3
+@9 -
+@9 '
+@9 !
+4`n@
+Tav@
+`"C9 
+4`:@
+TaB@
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+cBF9
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+6ahb
+" c9
+# b9
+4?$"9
+T$,b9d
+5$0b9
+T TD
+R $"9
+T$HD
+TaR@
+cBF9"
+cBF9"
+cBF9"
+cBF9"
+cBF9"
+cBF9"
+Tt*@
+Tt*@
+9`"B9
+4a&@
+Ta2@
+`"B9@
+T"k<
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9
+cBG9B@3
+cBG9
+cBG9
+cBG9
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Rc @
+Ta:@
+Ta*@
+cBG9b
+cBG9b
+T`"@
+TD @
+Ta*@
+5a*@
+5a*@
+@9 "
+@9 "
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+5a*@
+@9@!
+=!(@
+*`&@
+=!(@
+=!(@
+=!(@
+=!(@
+=!(@
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+@9aB
+h48s
+h48s
+Rc @
+abf9
+i9t"(
+RaZ$9
+4`"b9
+5`*b9 
+a"c9
+4abD
+TavD
+T`&b9
+`"b9
+`&b9
+bBd9
+4cJd9
+5`^d9@
+R`^$9
+cbf9
+4e"'
+5`"b9
+4`~D
+" C9
+Td9&
+Pd9b
+=c@A
+4`"b9
+5`*b9
+5`Vd9
+a"c9
+4abD
+TavD
+T`&b9
+`"b9
+`&b9
+9`bf9
+CG9@ 
+5`Jd9 
+4f"'
+=iB*
+=cRE
+R`R$9
+R`R$9
+4`"b9
+5`*b9
+T`Nd9 
+5`Vd9
+5`Rd9@
+R`Z$9V
+a"c9a
+5`"b9
+`&b9
+TavD
+T`:@
+Ta*@
+Rc @
+4`"b9
+5`*b9
+T`Nd9 
+5`Vd9
+5`Rd9@
+R`Z$9V
+a"c9a
+5`"b9
+`&b9
+TavD
+T`:@
+Ta*@
+a"C9
+4`"b9
+5`*b9
+T`Nd9
+5`Vd9
+5`Rd9
+R`Z$9
+a"c9a
+5`"b9
+`&b9`
+TavD
+T`:@
+Ta*@
+9tf@
+*b9 
+Vd9 
+abf9
+R`Z$9
+"c9a
+&b9`
+Rc @
+T`:@
+Ta*@
+Rc @
+cE9 
+L$9d
+T`:@
+Ta*@
+Rc @
+T`:@
+Ta*@
+`f9"
+/y"(
+ cA9
+Tu"'
+Xd9#
+Z$9`
+H"8B
+9wi;8
+4`"b9
+a"c9
+4abD
+TavD
+T`&b9`
+4`*b9 
+`"b9
+Viv8
+7aFd9
+4`~D
+TabR9
+R`Z$9
+Z$9b
+i9v"(
+R`Z$9@
+R`Z$9'
+cbf9u
+4Aha
+R`Z$9
+H#8c
+aH`8`Hf8
+H38s
+@i)8
+< 4@
+=  `
+cF9 
+CC9 
+< 4@
+Rc @
+Rc @
+9eb2
+9g"3
+!9:a
+#9`.
+b490
+`B$9
+`F$9
+`J$9
+`""9
+b"b9a
+Rb&"9
+`."9
+`2"9
+H#8c
+hb8!
+@ha8
+`Bd9
+`N$9
+@9@+
+@I9@
+Ta^B
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+9Bxd
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+=!(@
+%h`8
+9Bxd
+Failed to notify timer that callback occurred
+Cannot dispatch std::unique_ptr<ROSMessageType, ROSMessageTypeDeleter> message to rclcpp::SerializedMessage
+Cannot dispatch std::shared_ptr<const ROSMessageType> message to rclcpp::SerializedMessage
+cannot dispatch rclcpp::SerializedMessage to non-rclcpp::SerializedMessage callbacks
+Cannot dispatch std::shared_ptr<ROSMessageType> message to rclcpp::SerializedMessage
+Unrecognized IntraProcessSetting value
+Unrecognized EnableTopicStatistics value
+basic_string::_M_construct null not valid
+qos_overrides.
+subscription
+} for 
+ with id {
+qos policy {
+validation callback failed: 
+publisher
+subscription has unexpectedly gone out of scope
+failed to dynamic cast SubscriptionIntraProcessBase to SubscriptionIntraProcessBuffer<MessageT, Alloc, Deleter>, or to SubscriptionROSMsgIntraProcessBuffer<ROSMessageType,ROSMessageTypeAllocator,ROSMessageTypeDeleter> which can happen when the publisher and subscription use different allocator types, which is not supported
+user called rclcpp::shutdown()
+send_response
+/opt/ros/humble/include/rclcpp/rclcpp/service.hpp
+take_data
+/opt/ros/humble/include/rclcpp/rclcpp/qos_event.hpp
+operator()
+do_intra_process_publish
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/intra_process_manager.hpp
+do_intra_process_publish_and_return_shared
+publish_switch_seed_joint_cmd_q
+/home/nvidia/gento_apex_package/src/Apex_Deploy/robot_node/marvin_qp_controller/src/joint_cmd_mux_node.cpp
+transition_timer_callback
+start_transition
+begin_transition_to_active_source
+maybe_publish_initial_output
+apply_switch
+compat_set_input_callback
+trace_switch_result
+trace_switch_request
+JointCmdMuxNode
+/opt/ros/humble/include/rclcpp/rclcpp/experimental/subscription_intra_process_base.hpp
+The callback passed to set_on_ready_callback is not callable.
+basic_string::append
+expected [
+] got [
+non-finite robot feedback
+robot joint feedback reset to zero
+robot arm feedback frozen while reporting motion
+valid
+invalid
+unknown QoS policy durability value: 
+unknown QoS policy history value: 
+unknown QoS policy liveliness value: 
+unknown QoS policy reliability value: 
+unknown QosPolicyKind
+writer_guid=unavailable request_seq=unavailable
+writer_guid=
+ request_seq=
+0123456789abcdef
+parameter '
+' has invalid type: 
+unknown value for policy kind {
+unknown QoS policy kind
+Blending joint command mux output for %.3f s (%s)
+/statistics
+idle
+[control_trace] event=joint_switch_request service=%s %s data=%lld normalized_source=%lld old_source=%d(%s)
+true
+false
+[control_trace] event=joint_switch_result service=%s %s success=%s old_source=%d new_source=%d(%s) changed=%s returned_code=%lld waiting=%s blending=%s message='%s'
+rclcpp::QOSEventHandlerBase@
+ caught 
+ exception in user-provided callback for the 'on ready' callback: 
+rclcpp
+ caught unhandled exception in user-provided callback 
+for the 'on ready' callback
+rclcpp::SubscriptionIntraProcessBase@
+dispatch called on an unset AnySubscriptionCallback
+'data' is empty
+Couldn't take event info: %s
+vector::_M_default_append
+input node_base cannot be null
+input node_timers cannot be null
+timer period cannot be negative
+timer period must be less than std::chrono::nanoseconds::max()
+failed to publish message
+vector::_M_realloc_insert
+node cannot be nullptr
+Calling do_intra_process_publish for invalid or no longer existing publisher id
+vector::_M_range_insert
+intra process publish called after destruction of intra process manager
+cannot publish msg which is a null pointer
+Error in destruction of rcl service handle: %s
+could not create service
+std::get: wrong index for variant
+Failed to initialize event
+Type support handle unexpectedly nullptr
+cannot create std::vector larger than max_size()
+Unrecognized IntraProcessBufferType value
+capacity must be a positive, non-zero value
+unexpected request without any callback set
+failed to send response to %s (timeout): %s
+failed to send response
+topic_stats_options.publish_period must be greater than 0, specified value of 
+publisher pointer is nullptr
+Waiting for %s before initial joint command mux blend
+initial output
+No joint feedback or previous command available for initial blend; seeding mux output from active source
+Finished joint command mux blend (%s)
+No previous joint command or feedback available for %s blend; waiting for %s
+No previous joint command or feedback available for %s blend; publishing target source directly
+Waiting for complete joint command from source %d (%s) before %s blend
+vector::reserve
+No complete latest joint command available to seed source %d (%s)
+Invalid source. Valid range is -1 idle or 0..
+. Active source remains 
+Movable robot and fresh feedback required to select joint input
+Fresh robot feedback required to leave idle
+Active joint command source set to 
+source switch
+0=idle
+Invalid input. Valid values: 
+. Active input remains 
+joint_cmd_mux
+no feedback
+source_names
+source_prefixes
+control/teleop_ik
+control/model
+control/replay
+output_prefix
+control
+switch_service
+control/joint_cmd_mux/select

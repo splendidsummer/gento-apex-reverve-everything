@@ -1,0 +1,18 @@
+Package: gento-apex-tool
+Version: 2.0.1
+Section: misc
+Priority: optional
+Architecture: arm64
+Maintainer: KernelMind <support@kernelmind.ai>
+Depends: gento-apex (>= 1.1.7.1), docker.io | docker-ce, python3, python3-yaml, python3-jsonschema, sudo, iproute2, udev
+Description: Apex unified tool module for ROS 2 humble (Common Runtime only)
+ Installs Apex tool launch orchestration and the DM/ZY/Wuji1/Wuji2/XHAND drivers
+ into /opt/kernelmind/apex_tool. The Tool ROS nodes execute only inside the
+ teleoperation-apex-runtime:1.0.3 container after sourcing this
+ overlay; there is no host-native ROS execution path in this package.
+ can_msgs is vendored into this overlay; the host ros-humble-can-msgs package
+ is not a runtime dependency of this release. The wujihandcpp runtime library
+ (libwujihandcpp.so 1.5.1) is vendored into the overlay lib/ the same way, so
+ the container runtime needs no host wujihandcpp package either.
+ Uses the original Core module lifecycle interface without replacing Core
+ or frontend files. Legacy host-native Apex deployments are not supported.

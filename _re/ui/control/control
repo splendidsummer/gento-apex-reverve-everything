@@ -1,0 +1,14 @@
+Package: apexteleop
+Version: 1.1.7.3
+License: unknown
+Vendor: billmarloh <meichaoli01@gmail.com>
+Architecture: amd64
+Maintainer: billmarloh <meichaoli01@gmail.com>
+Installed-Size: 1117443
+Depends: libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+Recommends: libappindicator3-1
+Section: default
+Priority: optional
+Homepage: https://billmarloh.com/apex-teleop
+Description: 
+ .

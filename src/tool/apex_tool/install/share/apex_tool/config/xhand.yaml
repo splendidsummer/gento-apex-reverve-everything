@@ -1,0 +1,47 @@
+# MH2.25 Fist/Palm reference from the supplied XHAND 1.1.16.1 UI.
+# Starting Tool arms after healthy feedback; release then press to start motion.
+/**:
+  ros__parameters:
+    auto_detect: true
+    # '*' means all matching FTDI USB-RS485-WE adapters, NOT all serial ports.
+    # Use specific USB adapter serials when other identical adapters coexist.
+    usb_adapter_serials: ["*"]
+    baudrate: 3000000
+    hand_id: 0
+    auto_enable: true
+    control_rate_hz: 20.0
+    command_timeout_sec: 1.0
+    grasp_mode: linear
+    close_when_high: true
+    # Continuous input: 0 = Palm, 1 = Fist; thumb follows a delayed path.
+    thumb_delay_enabled: true
+    transition_time_sec: 1.0
+    # Internal progress s: thumb = 0.2*s up to 0.6, then 0.12+2.2*(s-0.6).
+    # Opening retraces the same path. False restores independent joint slew.
+    # Gesture/binary thresholds use closure space; linear targets ignore them.
+    release_threshold: 0.0
+    grasp_threshold: 1.0
+    # Largest Palm/Fist joint travel is 110 deg: about 1 s of target slew.
+    max_speed_deg_s: 110.0
+    kp: 225
+    ki: 0
+    kd: 0
+    tor_max: 100
+    open_deg: [0.0, 80.66, 33.2, 0.08, 5.11, 0.0, 6.53, 0.0, 6.76, 4.41, 10.13, 0.0]
+    grasp_deg: [11.85, 74.58, 59.68, -3.08, 106.02, 110.0, 109.75, 107.56, 107.66, 110.0, 109.1, 109.15]
+    lower_deg: [0.0, -60.0, -10.0, -10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    upper_deg: [105.0, 90.0, 105.0, 10.0, 110.0, 110.0, 110.0, 110.0, 110.0, 110.0, 110.0, 110.0]
+/tj/xhand_left:
+  ros__parameters:
+    # Identity/enabled fields below are used only with auto_detect: false.
+    device_enabled: false
+    side: left
+    serial_port: ""
+    expected_serial: ""
+/tj/xhand_right:
+  ros__parameters:
+    # Automatic mode derives L/R and hand ID/serial from the hand itself.
+    device_enabled: true
+    side: right
+    serial_port: ""
+    expected_serial: ""

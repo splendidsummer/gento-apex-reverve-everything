@@ -1,0 +1,171 @@
+[0.010s] Invoking command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_teleop -DCMAKE_BUILD_TYPE=Release -DGENTO_SDK_ROOT=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/gsdk -DCMAKE_INSTALL_PREFIX=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop
+[0.068s] -- The CXX compiler identification is GNU 11.4.0
+[0.074s] -- Detecting CXX compiler ABI info
+[0.144s] -- Detecting CXX compiler ABI info - done
+[0.152s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.152s] -- Detecting CXX compile features
+[0.152s] -- Detecting CXX compile features - done
+[0.155s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.299s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.389s] -- Found ament_index_cpp: 1.4.0 (/opt/ros/humble/share/ament_index_cpp/cmake)
+[0.391s] -- Found rclcpp: 16.0.17 (/opt/ros/humble/share/rclcpp/cmake)
+[0.431s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.436s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.445s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.457s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.472s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.516s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.518s] -- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.600s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.626s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.665s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.682s] -- Looking for C++ include pthread.h
+[0.758s] -- Looking for C++ include pthread.h - found
+[0.758s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[0.834s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[0.835s] -- Found Threads: TRUE  
+[0.883s] -- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+[0.895s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[0.914s] -- Found visualization_msgs: 4.9.0 (/opt/ros/humble/share/visualization_msgs/cmake)
+[0.931s] -- Found marvin_msgs: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/share/marvin_msgs/cmake)
+[0.947s] -- Found move: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/share/move/cmake)
+[0.961s] -- pinocchio_default FOUND. pinocchio_default at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_default.so
+[0.961s] -- pinocchio_parsers FOUND. pinocchio_parsers at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_parsers.so
+[0.962s] -- boost_filesystem FOUND. boost_filesystem at /lib/x86_64-linux-gnu/libboost_filesystem.so
+[1.008s] -- Found Boost: /usr/include (found version "1.74.0") found components: filesystem serialization system 
+[1.010s] -- eigenpy FOUND. eigenpy at /opt/ros/humble/lib/x86_64-linux-gnu/libeigenpy.so
+[1.033s] -- Checking for NumPy
+[1.228s] --   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+[1.326s] --   NUMPY_VERSION=1.21.5
+[1.573s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development.Module NumPy 
+[1.574s] -- PythonLibraryDirs: 
+[1.574s] -- PythonLibVersionString: 3.10.12
+[1.593s] -- Python site lib: lib/python3.10/site-packages
+[1.593s] -- Python include dirs: /usr/include/python3.10
+[1.633s] -- Checking for NumPy
+[1.733s] --   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+[1.831s] --   NUMPY_VERSION=1.21.5
+[1.831s] -- NumPy include dir: /usr/lib/python3/dist-packages/numpy/core/include
+[1.835s] CMake Warning at /usr/share/cmake-3.22/Modules/FindBoost.cmake:2201 (message):
+[1.835s]   No header defined for python310; skipping header check (note: header-only
+[1.835s]   libraries have no designated component)
+[1.836s] Call Stack (most recent call first):
+[1.836s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/boost.cmake:148 (find_package)
+[1.836s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/eigenpyConfig.cmake:149 (SEARCH_FOR_BOOST_PYTHON)
+[1.836s]   /usr/share/cmake-3.22/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+[1.836s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/pinocchio/pinocchioConfig.cmake:161 (find_dependency)
+[1.836s]   CMakeLists.txt:24 (find_package)
+[1.836s] 
+[1.836s] 
+[1.839s] -- Found Boost: /usr/include (found version "1.74.0") found components: python310 
+[2.110s] -- Default C++ standard: 201703
+[2.111s] -- Minimal C++ standard upgraded to 11
+[2.111s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.112s] -- hpp-fcl FOUND. hpp-fcl at /opt/ros/humble/lib/x86_64-linux-gnu/libhpp-fcl.so
+[2.122s] -- Found Boost: /usr/include (found version "1.74.0") found components: chrono serialization filesystem 
+[2.124s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.125s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.128s] -- Found nlohmann_json: /usr/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.10.5") 
+[2.309s] -- Configuring done
+[2.324s] -- Generating done
+[2.325s] CMake Warning:
+[2.325s]   Manually-specified variables were not used by the project:
+[2.325s] 
+[2.325s]     GENTO_SDK_ROOT
+[2.325s] 
+[2.325s] 
+[2.330s] -- Build files have been written to: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop
+[2.339s] Invoked command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop' returned '0': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_teleop -DCMAKE_BUILD_TYPE=Release -DGENTO_SDK_ROOT=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/gsdk -DCMAKE_INSTALL_PREFIX=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop
+[2.340s] Invoking command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop -- -j8 -l8
+[2.385s] [ 20%] Building CXX object CMakeFiles/controller_udp.dir/src/controller_udp_node.cpp.o
+[2.386s] [ 40%] Building CXX object CMakeFiles/teleop_manager_v2.dir/src/IK_node.cpp.o
+[2.387s] [ 60%] Building CXX object CMakeFiles/controller_udp.dir/src/rtudp_receiver.cpp.o
+[2.393s] [ 60%] Built target ament_cmake_python_copy_marvin_teleop
+[2.704s] running egg_info
+[2.705s] creating marvin_teleop.egg-info
+[2.705s] writing marvin_teleop.egg-info/PKG-INFO
+[2.705s] writing dependency_links to marvin_teleop.egg-info/dependency_links.txt
+[2.706s] writing top-level names to marvin_teleop.egg-info/top_level.txt
+[2.706s] writing manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+[2.708s] reading manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+[2.709s] writing manifest file 'marvin_teleop.egg-info/SOURCES.txt'
+[2.737s] [ 60%] Built target ament_cmake_python_build_marvin_teleop_egg
+[36.184s] [ 80%] Linking CXX executable controller_udp
+[36.500s] [ 80%] Built target controller_udp
+[46.123s] [100%] Linking CXX executable teleop_manager_v2
+[46.378s] [100%] Built target teleop_manager_v2
+[46.388s] Invoked command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop' returned '0': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop -- -j8 -l8
+[46.389s] Invoking command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop
+[46.394s] -- Install configuration: "Release"
+[46.395s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/controller_udp
+[46.396s] -- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/controller_udp" to ""
+[46.396s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_manager_v2
+[46.398s] -- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_manager_v2" to ""
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop/oneEuro_filter.h
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/include/marvin_teleop/rtudp_receiver.hpp
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_750.launch.py
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_skye_v1.launch.py
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_udp_mock.launch.py
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_615.launch.py
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/hardware_sim.launch.py
+[46.398s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_skye_v2_920.launch.py
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v2.launch.py
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/launch/teleop_luna_v3_680.launch.py
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v2
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v2/robot_param.yaml
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v2_920
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v2_920/robot_param.yaml
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_robot.srdf
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v1
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/skye_v1/robot_param.yaml
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_680
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_680/robot_param.yaml
+[46.399s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/ccs_m3.MvKDCfg
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/robot_param_m3.yaml
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/robot_param_m6.yaml
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_750
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_750/robot_param.yaml
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_CCS_m3.urdf
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/marvin_CCS_m6.urdf
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_615
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/luna_v3_615/robot_param.yaml
+[46.400s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/config/ccs_m6.MvKDCfg
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/6dof_maker.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/footpad_reader.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/hardware_sim.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/IK_viewer.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/set_human_scale_user.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/lib/marvin_teleop/teleop_udp_mock.py
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/pythonpath.sh
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/pythonpath.dsv
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/dependency_links.txt
+[46.401s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/SOURCES.txt
+[46.402s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/PKG-INFO
+[46.402s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop-0.0.0-py3.10.egg-info/top_level.txt
+[46.402s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop
+[46.402s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/__init__.py
+[46.402s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/launch_config.py
+[46.427s] Listing '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop'...
+[46.427s] Compiling '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/__init__.py'...
+[46.427s] Compiling '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/local/lib/python3.10/dist-packages/marvin_teleop/launch_config.py'...
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/package_run_dependencies/marvin_teleop
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/parent_prefix_path/marvin_teleop
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/ament_prefix_path.sh
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/ament_prefix_path.dsv
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/path.sh
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/environment/path.dsv
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.bash
+[46.431s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.sh
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.zsh
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/local_setup.dsv
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/package.dsv
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/ament_index/resource_index/packages/marvin_teleop
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/cmake/marvin_teleopConfig.cmake
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/cmake/marvin_teleopConfig-version.cmake
+[46.432s] -- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_teleop/share/marvin_teleop/package.xml
+[46.434s] Invoked command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop' returned '0': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_ros_control:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/lib:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/move/local/lib/python3.10/dist-packages:/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --install /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_teleop

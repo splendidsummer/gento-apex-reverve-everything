@@ -1,0 +1,17 @@
+Package: kernelmind-apex-camera-orin
+Version: 1.3.3
+Architecture: arm64
+Maintainer: KernelMind <support@kernelmind.com>
+Provides: kernelmind-gmsl-camera
+Replaces: kernelmind-gmsl-camera
+Conflicts: kernelmind-gmsl-camera, kernelmind-apex-camera-n1100
+Depends: ros-humble-ros-base, ros-humble-rmw-cyclonedds-cpp, ros-humble-realsense2-camera, ros-humble-compressed-depth-image-transport, ca-certificates, systemd, udev, sudo, acl, python3-yaml
+Description: KernelMind Orin Camera delivery for Apex (ROS 2 humble)
+ GMSL quad-camera nodes, QuickView/WebRTC publisher, Camera-owned systemd,
+ Compose, health and module-manifest control paths, and the future Orin
+ Camera Runtime contract (Ubuntu 22.04 / L4T 36 / CUDA 12 / sm_87).
+X-Apex-Websockets-Version: 10.4
+X-Apex-Websockets-Constraint: >= 10.4, < 16
+X-Apex-Gmsl-Source-Sha: 783bfb4111f747dc8aae8bb7b4003202dedb312e
+X-Apex-Marvin-Msgs-Pin: 5dd309c0d2372a49caa1c61ad76f2e51b7e45f41
+X-Apex-Host-Ros-Camera-Execution: yes

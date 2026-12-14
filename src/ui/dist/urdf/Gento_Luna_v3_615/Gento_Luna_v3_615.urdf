@@ -1,0 +1,1206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gento Luna V3.0 (615M6S-lite, without end effector).
+     Imported from the vendor SolidWorks URDF export and normalised:
+       - link/joint names: spaces -> underscores, "Gento Luna_" prefix dropped,
+         Joint<i>_<S> -> Arm_<S><i>_Joint, Link<i>_<S> -> Arm_<S><i>_Link,
+         TCP_Link_<S> -> flange_<S>, base_Link -> base_link
+       - mesh paths: package://marvin_description/meshes/Gento_Luna_v3_615/<link>.STL
+         (30 of the vendor refs were missing the package:// scheme entirely)
+     The end-effector chain is absent in this revision: the arms end at
+     flange_L / flange_R (formerly TCP_Link_L / TCP_Link_R).
+
+     ================================================================
+     KNOWN DEFECT IN THE VENDOR DATA. READ BEFORE TRUSTING THIS FILE.
+     ================================================================
+     <inertial> and <collision> disagree with <visual> about which frame their
+     values are expressed in. 20 of the 45 <visual> elements carry a
+     non-identity <origin> that lifts the mesh out of a part-local frame, while
+     <collision><origin> is identity for every link and <inertial><origin>
+     stays in that same part-local frame. So, in THIS file:
+
+       - every <collision> body sits up to ~1 m from its visual counterpart
+       - the <inertial> data is in the wrong frame. The head COM lands 1.0 m
+         from its own geometry, which inflates the model from its true 1.607 m
+         height to 2.469 m and puts 3.36 kg of head mass in the wrong place.
+
+     Kinematics (joint origins, joint axes, limits) and the visual meshes are
+     correct, so TF, robot_state_publisher, RViz and anything driven by joint
+     values are unaffected. Only the inertial and collision data are wrong.
+
+     Do NOT consume <inertial> or <collision> from this file. The corrected
+     model is mjcf/Gento_Luna_v3_615/, produced by gen_mjcf_luna_v3_615.py, which
+     applies the visual transform to the inertial and collision data as well.
+
+     Re-check any URDF for this defect with:
+         python3 verify_urdf_inertial_frame.py <robot.urdf> <mesh directory>
+     It reports 11 affected links for this file and none for the 2.0 model at
+     urdf/Gento_Luna_v2/Gento_Luna_v2_URDF.urdf.
+
+     Evidence, and the defect report prepared for the vendor:
+     docs/VENDOR_DEFECT_Luna_V3_URDF.md
+     ================================================================ -->
+<robot name="gento_luna_v3_615">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.093 -0.0000363 0.0622" rpy="0 0 0" />
+      <mass value="68.93" />
+      <inertia ixx="0.64946" ixy="0.00025638" ixz="-0.0042927" iyy="1.019" iyz="-0.00015308" izz="1.5021" />
+    </inertial>
+    <!-- The original chassis has 538289 triangles. Keep it split into three
+         visual meshes because MuJoCo rejects STL assets above 200000 faces.
+         Their union is the unmodified full-resolution chassis; base_link.STL
+         below remains the decimated collision mesh. -->
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/base_link_vis_1.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/base_link_vis_2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/base_link_vis_3.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/base_link.STL" />
+      </geometry>
+    </collision>
+    <!-- Match Luna V2's chassis topology: wheels are base geometry, not links.
+         The V3 vendor supplied separate mesh files, so their zero-pose joint
+         transforms are baked into these base_link visual/collision origins. -->
+    <visual>
+      <origin xyz="0.23072 0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_left_wheel_Link_1.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.23072 0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_left_wheel_Link_1.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.23000347 0.21799603 0.07" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_left_wheel_Link_2.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.23000347 0.21799603 0.07" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_left_wheel_Link_2.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.22928 -0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_right_wheel_Link_1.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.22928 -0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_right_wheel_Link_1.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.22999653 -0.21799603 0.07" rpy="1.5708 0 3.1416" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_right_wheel_Link_2.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="0.22999653 -0.21799603 0.07" rpy="1.5708 0 3.1416" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/front_right_wheel_Link_2.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.22928 0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_left_wheel_Link_1.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.22928 0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_left_wheel_Link_1.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.22999653 0.21799603 0.07" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_left_wheel_Link_2.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.22999653 0.21799603 0.07" rpy="1.5708 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_left_wheel_Link_2.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.23072 -0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_right_wheel_Link_1.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23072 -0.21738 0.206" rpy="0 0 0" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_right_wheel_Link_1.STL" /></geometry>
+    </collision>
+    <visual>
+      <origin xyz="-0.23000347 -0.21799603 0.07" rpy="1.5708 0 3.1416" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_right_wheel_Link_2.STL" /></geometry>
+      <material name=""><color rgba="1 0 0 1" /></material>
+    </visual>
+    <collision>
+      <origin xyz="-0.23000347 -0.21799603 0.07" rpy="1.5708 0 3.1416" />
+      <geometry><mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/rear_right_wheel_Link_2.STL" /></geometry>
+    </collision>
+  </link>
+  <link name="ZLD_Link">
+    <inertial>
+      <origin xyz="-0.044089 -5.1873E-10 -0.031524" rpy="0 0 0" />
+      <mass value="0.011716" />
+      <inertia ixx="3.6795E-07" ixy="5.1524E-14" ixz="-7.7265E-09" iyy="6.5201E-07" iyz="2.1499E-14" izz="5.8894E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/ZLD_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/ZLD_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="ZLD" type="fixed">
+    <origin xyz="0.22097 0.2007 0.36602" rpy="0.1322 -0.19146 2.6076" />
+    <parent link="base_link" />
+    <child link="ZLD_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="YLD_Link">
+    <inertial>
+      <origin xyz="-0.044089 -5.1873E-10 -0.031524" rpy="0 0 0" />
+      <mass value="0.011716" />
+      <inertia ixx="3.6795E-07" ixy="5.1524E-14" ixz="-7.7265E-09" iyy="6.5201E-07" iyz="2.1499E-14" izz="5.8894E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/YLD_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/YLD_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="YLD" type="fixed">
+    <origin xyz="-0.22097 -0.2007 0.36602" rpy="0.1322 -0.19146 -0.53402" />
+    <parent link="base_link" />
+    <child link="YLD_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C1_Link">
+    <inertial>
+      <origin xyz="-2.7419E-07 3.7626E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8229E-12" ixz="-7.4382E-12" iyy="4.3593E-06" iyz="1.0192E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C1_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C1" type="fixed">
+    <origin xyz="-0.17391 -0.2725 0.22896" rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="C1_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C2_Link">
+    <inertial>
+      <origin xyz="-2.7419E-07 3.7626E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8229E-12" ixz="-7.4382E-12" iyy="4.3593E-06" iyz="1.0192E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C2_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C2" type="fixed">
+    <origin xyz="0.17397 -0.2725 0.22859" rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="C2_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C3_Link">
+    <inertial>
+      <origin xyz="-2.7337E-07 3.7644E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8661E-12" ixz="-7.4542E-12" iyy="4.3593E-06" iyz="1.0196E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C3_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C3" type="fixed">
+    <origin xyz="0.32715 -0.18131 0.22859" rpy="1.5708 0 1.2399" />
+    <parent link="base_link" />
+    <child link="C3_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C4_Link">
+    <inertial>
+      <origin xyz="-2.7336E-07 3.7644E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8668E-12" ixz="-7.452E-12" iyy="4.3593E-06" iyz="1.0196E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C4_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C4" type="fixed">
+    <origin xyz="0.32715 0.18131 0.22859" rpy="1.5708 0 1.9017" />
+    <parent link="base_link" />
+    <child link="C4_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C5_Link">
+    <inertial>
+      <origin xyz="-2.7419E-07 3.7626E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8229E-12" ixz="-7.4382E-12" iyy="4.3593E-06" iyz="1.0192E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C5_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C5" type="fixed">
+    <origin xyz="0.17397 0.2725 0.22859" rpy="1.5708 0 3.1416" />
+    <parent link="base_link" />
+    <child link="C5_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C6_Link">
+    <inertial>
+      <origin xyz="-2.7419E-07 3.7626E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8229E-12" ixz="-7.4382E-12" iyy="4.3593E-06" iyz="1.0192E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C6_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C6" type="fixed">
+    <origin xyz="-0.17391 0.2725 0.22896" rpy="1.5708 0 -3.1416" />
+    <parent link="base_link" />
+    <child link="C6_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C7_Link">
+    <inertial>
+      <origin xyz="-2.7359E-07 3.7639E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8544E-12" ixz="-7.4493E-12" iyy="4.3593E-06" iyz="1.0196E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C7_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C7_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C7" type="fixed">
+    <origin xyz="-0.32119 0.17219 0.22858" rpy="1.5708 0 -1.7285" />
+    <parent link="base_link" />
+    <child link="C7_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="C8_Link">
+    <inertial>
+      <origin xyz="-2.7356E-07 3.7639E-06 -0.012402" rpy="0 0 0" />
+      <mass value="0.019788" />
+      <inertia ixx="1.8765E-06" ixy="2.8561E-12" ixz="-7.4465E-12" iyy="4.3593E-06" iyz="1.0195E-10" izz="4.9605E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C8_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/C8_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="C8" type="fixed">
+    <origin xyz="-0.32119 -0.17219 0.22858" rpy="1.5708 0 -1.413" />
+    <parent link="base_link" />
+    <child link="C8_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="IMU_Link">
+    <inertial>
+      <origin xyz="-0.0021919 0.0026054 -0.0067841" rpy="0 0 0" />
+      <mass value="0.0072701" />
+      <inertia ixx="7.4527E-07" ixy="-6.1438E-09" ixz="9.4122E-11" iyy="2.2977E-07" iyz="7.65E-10" izz="9.4254E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/IMU_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/IMU_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="IMU" type="fixed">
+    <origin xyz="0 0 0.1" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="IMU_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="XJ_Link">
+    <inertial>
+      <origin xyz="3.4694E-18 0 0.00073871" rpy="0 0 0" />
+      <mass value="0.00017226" />
+      <inertia ixx="5.5043E-10" ixy="3.9032E-42" ixz="-1.3728E-29" iyy="5.5043E-10" iyz="-1.2457E-42" izz="9.8412E-10" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/XJ_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/XJ_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="XJ" type="fixed">
+    <origin xyz="0.34185 0.0175 0.199" rpy="1.5708 0 1.5708" />
+    <parent link="base_link" />
+    <child link="XJ_Link" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="Leg_J1_Link">
+    <inertial>
+      <origin xyz="-0.00305605 0.11879615 0.00090574" rpy="0 0 0" />
+      <mass value="10.1174891168497" />
+      <inertia ixx="0.106606018718224" ixy="-1.11860071253926E-08" ixz="2.76082450159604E-08" iyy="0.0410734546719579" iyz="-0.00153126177826064" izz="0.0863428409325474" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0.15 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J1_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J1_Joint" type="revolute">
+    <origin xyz="0.107 0 0.16" rpy="1.5708 0 1.5708" />
+    <parent link="base_link" />
+    <child link="Leg_J1_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.191986218" upper="0.191986218" effort="217" velocity="3.560471674" />
+  </joint>
+  <link name="Leg_J2_Link">
+    <inertial>
+      <origin xyz="-0.000309890980360179 0.15407226493634 -0.00172103405421431" rpy="0 0 0" />
+      <mass value="22.0381191479782" />
+      <inertia ixx="0.359072022547482" ixy="0.00205127471643573" ixz="-6.42395944010021E-05" iyy="0.0959663442349088" iyz="-0.00434451002947572" izz="0.370833508325923" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J2_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J2_Joint" type="revolute">
+    <origin xyz="0 0.15 0" rpy="3.1416 0 3.1416" />
+    <parent link="Leg_J1_Link" />
+    <child link="Leg_J2_Link" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.570796327" upper="1.570796327" effort="217" velocity="3.560471674" />
+  </joint>
+  <link name="Leg_J3_Link">
+    <inertial>
+      <origin xyz="-4.45054475320047E-07 0.148480440005067 -0.00221712714034278" rpy="0 0 0" />
+      <mass value="16.5009192140646" />
+      <inertia ixx="0.254468500225841" ixy="3.27590409124175E-07" ixz="5.25954199095723E-08" iyy="0.0615909572686176" iyz="-0.00160115280043534" izz="0.260324575682803" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J3_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J3_Joint" type="revolute">
+    <origin xyz="0 0.3 0" rpy="0 0 0" />
+    <parent link="Leg_J2_Link" />
+    <child link="Leg_J3_Link" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.443460953" upper="1.047197551" effort="217" velocity="3.560471674" />
+  </joint>
+  <link name="Leg_J4_Link">
+    <inertial>
+      <origin xyz="0.0176021656933384 0.0655798547333912 -0.0127084536307769" rpy="0 0 0" />
+      <mass value="4.86607699296983" />
+      <inertia ixx="0.0117087462854568" ixy="4.88475631458827E-05" ixz="5.51229240711163E-09" iyy="0.0104960477707258" iyz="3.30562798721697E-10" izz="0.0133363774511933" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.02 0.065 -0.0245" rpy="3.1415926 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J4_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J4_Joint" type="revolute">
+    <origin xyz="-0.012708 0.29 0" rpy="-1.5708 0 1.5708" />
+    <parent link="Leg_J3_Link" />
+    <child link="Leg_J4_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-0.959931089" upper="1.919862177" effort="108" velocity="3.560471674" />
+  </joint>
+  <link name="Leg_J5_Link">
+    <inertial>
+      <origin xyz="1.46398082604554E-07 0.0341539680379029 0.0881223918353561" rpy="0 0 0" />
+      <mass value="6.62696158437757" />
+      <inertia ixx="0.0714936267072534" ixy="-1.53817170396513E-07" ixz="3.98995542779808E-07" iyy="0.0387983727567631" iyz="0.017144375670587" izz="0.0501281358217196" />
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.085 0" rpy="0 0 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J5_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J5_Joint" type="revolute">
+    <origin xyz="-0.002241 0.074501 -0.012708" rpy="0 1.5708 0" />
+    <parent link="Leg_J4_Link" />
+    <child link="Leg_J5_Link" />
+    <!-- Match the established MJCF/control position sign; frontend consumes
+         the same JointState angle without an additional sign flip. -->
+    <axis xyz="0 1 0" />
+    <limit lower="-0.523598776" upper="0.523598776" effort="108" velocity="5.235987756" />
+  </joint>
+  <link name="Leg_J6_Link">
+    <inertial>
+      <origin xyz="-0.00169143915446368 -1.72348623480867E-05 -0.0220065444976402" rpy="0 0 0" />
+      <mass value="19.2938435792366" />
+      <inertia ixx="0.259856631811267" ixy="-3.02957598259108E-05" ixz="-0.00388357769698254" iyy="0.252392385878364" iyz="1.32340379285729E-06" izz="0.182428881094283" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.15" rpy="0 0 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J6_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Leg_J6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Leg_J6_Joint" type="revolute">
+    <origin xyz="0 -0.075 0.24" rpy="0 0 -1.5708" />
+    <parent link="Leg_J5_Link" />
+    <child link="Leg_J6_Link" />
+    <!-- Same MJCF/control sign normalization as Leg_J5_Joint. -->
+    <axis xyz="0 0 1" />
+    <limit lower="-2.967059728" upper="2.967059728" effort="108" velocity="5.235987756" />
+  </joint>
+  <link name="Head_J1_Link">
+    <inertial>
+      <origin xyz="0 0.6984690210410 0.720723124774663" rpy="0 0 0" />
+      <mass value="0.872670751649777" />
+      <inertia ixx="0.00164383739070315" ixy="-1.59874582146017E-09" ixz="0.000172524376126047" iyy="0.00157860399338435" iyz="2.08605279096683E-10" izz="0.00107049130457465" />
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.7 -0.74" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Head_J1_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.7 -0.74" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Head_J1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Head_J1_joint" type="revolute">
+    <!-- V3 vendor export was 10 mm off the Leg_J6 centreline.  The canonical
+         description uses the centred frame consumed by MJCF and RViz. -->
+    <origin xyz="0 0 0.39" rpy="0 0 -1.5708" />
+    <parent link="Leg_J6_Link" />
+    <child link="Head_J1_Link" />
+    <!-- The V3 SDK reports this axis with the opposite sign to the ROS/MJCF
+         head convention. Keep the correction in the model so the shared
+         SDK channel order remains unchanged for Luna V2 and Skye. -->
+    <axis xyz="0 0 1" />
+    <limit lower="-0.523595776" upper="0.523595776" effort="18" velocity="3.665191429" />
+  </joint>
+  <link name="Head_J2_Link">
+    <inertial>
+      <origin xyz="0.00747095849665602 0.616397629334595 0.787226544064004" rpy="0 0 0" />
+      <mass value="2.48442007990125" />
+      <inertia ixx="0.0118930278374711" ixy="-0.00120234354894237" ixz="0.00102416055367751" iyy="0.0121591124273051" iyz="0.00135844329456596" izz="0.00822018860995985" />
+    </inertial>
+    <visual>
+      <origin xyz="0 -0.688 -0.731" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Head_J2_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 -0.688 -0.731" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Head_J2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Head_J2_Joint" type="revolute">
+    <!-- Put the URDF joint frame at the measured pitch-bearing centre.  The
+         visual/collision origins above compensate the link-frame shift so the
+         zero-pose mesh stays in the same place as the corrected MJCF. -->
+    <origin xyz="0 -0.002 -0.009" rpy="0 0 0" />
+    <parent link="Head_J1_Link" />
+    <child link="Head_J2_Link" />
+    <!-- Same V3 SDK sign correction for the pitch axis. -->
+    <axis xyz="-1 0 0" />
+    <limit lower="-0.523595776" upper="0.523595776" effort="18" velocity="3.665191429" />
+  </joint>
+  <link name="Arm_R1_Link">
+    <inertial>
+      <origin xyz="-3.3175e-04 -4.26687e-03 -3.522466e-02" rpy="0 0 0" />
+      <mass value="1.537551" />
+      <inertia ixx="3.66914e-03" ixy="1.77e-06" ixz="1.342e-05" iyy="3.94529e-03" iyz="-2.3437e-04" izz="1.31774e-03" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R1_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R1_Joint" type="revolute">
+    <!-- Normalize the vendor V3 zero frame to the V2/hardware convention. -->
+    <origin xyz="0 0.2 0.15" rpy="-1.5708 0 3.141592653589793" />
+    <parent link="Leg_J6_Link" />
+    <child link="Arm_R1_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="35" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R2_Link">
+    <inertial>
+      <origin xyz="2.044e-05 0.0535881 -0.00881535" rpy="0 0 0" />
+      <mass value="1.58697" />
+      <inertia ixx="0.00651482" ixy="8.49e-06" ixz="1.19e-06" iyy="0.0018653" iyz="0.00075929" izz="0.00613149" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="3.1415926 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R2_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R2_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 0 0" />
+    <parent link="Arm_R1_Link" />
+    <child link="Arm_R2_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.0595" upper="2.0595" effort="35" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R3_Link">
+    <inertial>
+      <origin xyz="0.00796684 -0.00357354 -0.0495339" rpy="0 0 0" />
+      <mass value="1.2915" />
+      <inertia ixx="0.00420137" ixy="-2.925e-05" ixz="0.00054194" iyy="0.00445361" iyz="-0.00016742" izz="0.00106698" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R3_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R3_Joint" type="revolute">
+    <origin xyz="0 -0.265 0" rpy="-1.5708 0 0" />
+    <parent link="Arm_R2_Link" />
+    <child link="Arm_R3_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="18" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R4_Link">
+    <inertial>
+      <origin xyz="0.00840183 -0.038565 -0.0073627" rpy="0 0 0" />
+      <mass value="1.03775" />
+      <inertia ixx="0.00308966" ixy="-0.00038612" ixz="7.072e-05" iyy="0.00119659" iyz="-0.00032564" izz="0.0029308" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.141596 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R4_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R4_Joint" type="revolute">
+    <origin xyz="0.018 0 0" rpy="-1.5708 0 3.1416" />
+    <parent link="Arm_R3_Link" />
+    <child link="Arm_R4_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.5307" upper="0.7854" effort="18" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R5_Link">
+    <inertial>
+      <origin xyz="5.008e-04 -2.23923e-03 -9.253416e-02" rpy="0 0 0" />
+      <mass value="1.000479" />
+      <inertia ixx="2.17057e-03" ixy="-1.142e-05" ixz="6.68e-06" iyy="1.95131e-03" iyz="-3.059e-05" izz="8.4222e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R5_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R5_Joint" type="revolute">
+    <origin xyz="0.018 0.25 0" rpy="-1.5708 0 3.1416" />
+    <parent link="Arm_R4_Link" />
+    <child link="Arm_R5_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R6_Link">
+    <inertial>
+      <origin xyz="-1.8634e-04 2.3824e-04 5.829e-04" rpy="0 0 0" />
+      <mass value="0.3906229" />
+      <inertia ixx="1.9943e-04" ixy="-1.1800e-06" ixz="-3.0000e-07" iyy="1.7163e-04" iyz="3.5300e-06" izz="1.8567e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R6_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R6_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_R5_Link" />
+    <child link="Arm_R6_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.0472" upper="1.0472" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="Arm_R7_Link">
+    <inertial>
+      <origin xyz="-5.2431e-04 -3.976234e-02 7.27342e-03" rpy="0 0 0" />
+      <mass value="0.37939" />
+      <inertia ixx="7.0308e-04" ixy="5.97e-06" ixz="7.30e-07" iyy="3.0365e-04" iyz="1.2769e-04" izz="5.8833e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R7_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_R7_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_R7_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_R6_Link" />
+    <child link="Arm_R7_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="flange_R">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/flange_R.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/flange_R.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="flange_R_joint" type="fixed">
+    <origin xyz="0 -0.087 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_R7_Link" />
+    <child link="flange_R" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="Arm_L1_Link">
+    <inertial>
+      <origin xyz="-3.3175e-04 -4.26687e-03 -3.522466e-02" rpy="0 0 0" />
+      <mass value="1.537551" />
+      <inertia ixx="3.66914e-03" ixy="1.77e-06" ixz="1.342e-05" iyy="3.94529e-03" iyz="-2.3437e-04" izz="1.31774e-03" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L1_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L1_Joint" type="revolute">
+    <!-- Normalize the vendor V3 zero frame to the V2/hardware convention. -->
+    <origin xyz="0 -0.2 0.15" rpy="1.5708 0 3.141592653589793" />
+    <parent link="Leg_J6_Link" />
+    <child link="Arm_L1_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="35" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L2_Link">
+    <inertial>
+      <origin xyz="2.044e-05 0.0535881 -0.00881535" rpy="0 0 0" />
+      <mass value="1.58697" />
+      <inertia ixx="0.00651482" ixy="8.49e-06" ixz="1.19e-06" iyy="0.0018653" iyz="0.00075929" izz="0.00613149" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="3.1415926 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L2_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L2_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 0 0" />
+    <parent link="Arm_L1_Link" />
+    <child link="Arm_L2_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.0595" upper="2.0595" effort="35" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L3_Link">
+    <inertial>
+      <origin xyz="0.00796684 -0.00357354 -0.0495339" rpy="0 0 0" />
+      <mass value="1.2915" />
+      <inertia ixx="0.00420137" ixy="-2.925e-05" ixz="0.00054194" iyy="0.00445361" iyz="-0.00016742" izz="0.00106698" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L3_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L3_Joint" type="revolute">
+    <origin xyz="0 -0.265 0" rpy="-1.5708 0 0" />
+    <parent link="Arm_L2_Link" />
+    <child link="Arm_L3_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="18" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L4_Link">
+    <inertial>
+      <origin xyz="0.00840183 -0.038565 -0.0073627" rpy="0 0 0" />
+      <mass value="1.03775" />
+      <inertia ixx="0.00308966" ixy="-0.00038612" ixz="7.072e-05" iyy="0.00119659" iyz="-0.00032564" izz="0.0029308" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L4_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L4_Joint" type="revolute">
+    <origin xyz="0.018 0 0" rpy="-1.5708 0 3.1416" />
+    <parent link="Arm_L3_Link" />
+    <child link="Arm_L4_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-2.5307" upper="0.7854" effort="18" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L5_Link">
+    <inertial>
+      <origin xyz="-5.008e-04 2.23923e-03 -9.253416e-02" rpy="0 0 0" />
+      <mass value="1.000479" />
+      <inertia ixx="2.17057e-03" ixy="-1.142e-05" ixz="-6.68e-06" iyy="1.95131e-03" iyz="3.059e-05" izz="8.4222e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415926 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L5_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L5_Joint" type="revolute">
+    <origin xyz="0.018 0.25 0" rpy="-1.5708 0 3.1416" />
+    <parent link="Arm_L4_Link" />
+    <child link="Arm_L5_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-3.0194" upper="3.0194" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L6_Link">
+    <inertial>
+      <origin xyz="1.8634e-04 2.3824e-04 -5.829e-04" rpy="0 0 0" />
+      <mass value="0.3906229" />
+      <inertia ixx="1.9943e-04" ixy="1.1800e-06" ixz="-3.0000e-07" iyy="1.7163e-04" iyz="-3.5300e-06" izz="1.8567e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L6_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L6_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_L5_Link" />
+    <child link="Arm_L6_Link" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.0472" upper="1.0472" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="Arm_L7_Link">
+    <inertial>
+      <origin xyz="-5.2431e-04 -3.976234e-02 7.27342e-03" rpy="0 0 0" />
+      <mass value="0.37939" />
+      <inertia ixx="7.0308e-04" ixy="5.97e-06" ixz="7.30e-07" iyy="3.0365e-04" iyz="1.2769e-04" izz="5.8833e-04" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 3.1415926" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L7_Link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/Arm_L7_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="Arm_L7_Joint" type="revolute">
+    <origin xyz="0 0 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_L6_Link" />
+    <child link="Arm_L7_Link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="5.5" velocity="3.1416" />
+  </joint>
+  <link name="flange_L">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0" />
+      <inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/flange_L.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://marvin_description/meshes/Gento_Luna_v3_615/flange_L.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="flange_L_joint" type="fixed">
+    <origin xyz="0 -0.087 0" rpy="1.5708 -1.5708 0" />
+    <parent link="Arm_L7_Link" />
+    <child link="flange_L" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

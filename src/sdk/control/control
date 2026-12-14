@@ -1,0 +1,9 @@
+Package: gento-sdk
+Version: 4.7.1
+Section: libs
+Priority: optional
+Architecture: arm64
+Maintainer: Gento <support@gento.local>
+Installed-Size: 1176
+Description: Gento C SDK runtime library and headers
+ Provides libGentoSDK.so, C/C++ SDK headers, and the gento-sdk-version helper.

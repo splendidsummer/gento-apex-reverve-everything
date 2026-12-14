@@ -1,0 +1,20 @@
+--- a/libexec/tool_runtime.py	2026-11-11 08:40:41.378196743 +0800
++++ b/libexec/tool_runtime.py	2026-11-11 08:40:56.110001144 +0800
+@@ -31,6 +31,7 @@
+ NAME = 'apex-tool-module'
+ LABEL = 'ai.kernelmind.owner=apex-tool-module-v1'
+ EXTRA = {'xhand', 'wuji2', 'zy_rs485'}
++XHAND_BLOCKED_HOSTS = ('ifconfig.me', 'roboteraapi.com')
+ RUNTIME_KEYS = {
+     'APEX_CONFIG_REVISION', 'APEX_CONFIG_SCHEMA_VERSION', 'APEX_DDS',
+     'APEX_ROBOT_PLATFORM', 'APEX_ROBOT_MODEL', 'APEX_BASE_MODEL',
+@@ -260,6 +261,9 @@
+     except KeyError:
+         dialout = 20
+     command += ['--group-add', str(dialout)]
++    if plan['tool_type'] == 'xhand':
++        # libxhand_control.so embeds lookups of these hosts; resolve to loopback so they fail fast.
++        command += [f'--add-host={host}:127.0.0.1' for host in XHAND_BLOCKED_HOSTS]
+     mounts = [
+         (Path(plan['release']) / 'install', '/opt/kernelmind/apex/install', True),
+         (Path(plan['release']) / 'release-manifest.json', '/opt/kernelmind/apex/release-manifest.json', True),

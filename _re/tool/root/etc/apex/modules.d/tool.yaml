@@ -1,0 +1,8 @@
+name: tool
+enabled: true
+execution:
+  type: systemd
+  unit: apex-tool-overlay.service
+health:
+  type: command
+  command: /opt/kernelmind/apex_tool/libexec/tool-health

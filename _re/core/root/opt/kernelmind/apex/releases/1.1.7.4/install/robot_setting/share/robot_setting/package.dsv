@@ -1,0 +1,11 @@
+source;share/robot_setting/hook/cmake_prefix_path.ps1
+source;share/robot_setting/hook/cmake_prefix_path.dsv
+source;share/robot_setting/hook/cmake_prefix_path.sh
+source;share/robot_setting/hook/pythonpath.ps1
+source;share/robot_setting/hook/pythonpath.dsv
+source;share/robot_setting/hook/pythonpath.sh
+source;share/robot_setting/local_setup.bash
+source;share/robot_setting/local_setup.dsv
+source;share/robot_setting/local_setup.ps1
+source;share/robot_setting/local_setup.sh
+source;share/robot_setting/local_setup.zsh

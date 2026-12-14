@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -eo pipefail
+source /opt/kernelmind/apex_camera/version.env
+exec /usr/bin/python3 /opt/kernelmind/apex_camera/module_config/provider.py "$@"

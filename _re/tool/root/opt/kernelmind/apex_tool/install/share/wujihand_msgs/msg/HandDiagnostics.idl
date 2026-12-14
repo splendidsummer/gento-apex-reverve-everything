@@ -1,0 +1,43 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from wujihand_msgs/msg/HandDiagnostics.msg
+// generated code does not contain a copyright notice
+
+#include "std_msgs/msg/Header.idl"
+
+module wujihand_msgs {
+  module msg {
+    typedef float float__20[20];
+    typedef uint32 uint32__20[20];
+    typedef boolean boolean__20[20];
+    struct HandDiagnostics {
+      std_msgs::msg::Header header;
+
+      @verbatim (language="comment", text=
+        "Hand identification" "\n"
+        "\"left\" or \"right\"")
+      string handedness;
+
+      @verbatim (language="comment", text=
+        "System status")
+      float system_temperature;
+
+      float input_voltage;
+
+      @verbatim (language="comment", text=
+        "Joint diagnostics (20 joints: 5 fingers x 4 joints)" "\n"
+        "Order: thumb(0-3), index(4-7), middle(8-11), ring(12-15), little(16-19)" "\n"
+        "Each finger: mcp_abd, mcp_flex, pip, dip")
+      float__20 joint_temperatures;
+
+      uint32__20 error_codes;
+
+      @verbatim (language="comment", text=
+        "Last successful enable request, NOT measured hardware state")
+      boolean__20 enabled;
+
+      @verbatim (language="comment", text=
+        "Current effort limit settings (A)")
+      float__20 effort_limits;
+    };
+  };
+};

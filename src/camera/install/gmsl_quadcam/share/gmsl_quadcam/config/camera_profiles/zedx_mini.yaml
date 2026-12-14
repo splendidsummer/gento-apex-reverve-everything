@@ -1,0 +1,19 @@
+camera_profile:
+  model: zedx_mini
+  # One profile per eye. Capture through the installed Argus driver, mode 0.
+  input_width: 1920
+  input_height: 1200
+  h264_output_width: 1920
+  h264_output_height: 1200
+  fps: 30
+  fit_mode: contain
+  csi:
+    ae_antibanding: 0
+    wb_mode: 1
+    ae_lock: false
+    awb_lock: false
+  depth:
+    enabled: false
+  # No ZED SDK depth/rectification or device-specific calibration is assumed.
+  calibration:
+    enabled: false

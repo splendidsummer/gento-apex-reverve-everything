@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /opt/kernelmind/apex_tool/libexec/tool_runtime.py health

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=ApexTeleop
+Exec=/opt/ApexTeleop/apexteleop --no-sandbox --disable-setuid-sandbox %U
+Terminal=false
+Type=Application
+Icon=apexteleop
+StartupWMClass=ApexTeleop
+Categories=Development;

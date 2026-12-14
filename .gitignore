@@ -1,0 +1,3 @@
+# Local build outputs and installed frontend dependencies.
+build/
+node_modules/

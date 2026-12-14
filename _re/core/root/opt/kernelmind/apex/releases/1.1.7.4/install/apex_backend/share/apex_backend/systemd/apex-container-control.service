@@ -1,0 +1,35 @@
+[Unit]
+Description=Apex restricted Compose control socket
+Requires=docker.service
+After=local-fs.target docker.service
+Before=apex-stack.service
+
+[Service]
+Type=notify
+NotifyAccess=main
+User=root
+Group=root
+# systemd can drop CAP_SETUID for an explicit User= under seccomp sandboxing.
+# Package configuration providers need it to switch to their own data account.
+AmbientCapabilities=CAP_SETUID
+Environment=APEX_HOST_CONTROL_SOCKET=/run/apex-host-control/backend.sock
+Environment=APEX_HOST_CONTROL_UID=1000
+Environment=APEX_HOST_CONTROL_GID=1000
+Environment=APEX_CONTROL_COMMAND=/usr/local/libexec/apex/apexctl
+RuntimeDirectory=apex-host-control
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=restart
+ExecStart=/usr/bin/python3 /usr/local/libexec/apex/apex_container_control.py
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+#!/bin/bash
+set -e
+if command -v systemctl >/dev/null 2>&1; then
+  if command -v apexctl >/dev/null 2>&1 && [ -r /etc/apex/modules.d/camera.yaml ]; then
+    apexctl stop camera >/dev/null 2>&1 || true
+  fi
+  case "${1:-}" in
+    remove|deconfigure) systemctl disable --now apex-camera.service apex-camera-docker.service apex-camera-health.service >/dev/null 2>&1 || true ;;
+    upgrade) systemctl stop apex-camera.service apex-camera-docker.service apex-camera-health.service >/dev/null 2>&1 || true ;;
+  esac
+fi

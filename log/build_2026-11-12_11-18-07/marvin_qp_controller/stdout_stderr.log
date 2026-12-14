@@ -1,0 +1,90 @@
+Consolidate compiler generated dependencies of target daqp_static
+Consolidate compiler generated dependencies of target joint_cmd_mux
+Consolidate compiler generated dependencies of target ik_request_mux
+[ 48%] Built target daqp_static
+[ 56%] Built target joint_cmd_mux
+[ 64%] Built target ik_request_mux
+Consolidate compiler generated dependencies of target qp_controller_core
+[ 68%] Building CXX object CMakeFiles/qp_controller_core.dir/src/ik_request_base_offset.cpp.o
+[ 72%] Linking CXX static library libqp_controller_core.a
+[ 80%] Built target qp_controller_core
+[ 84%] Building CXX object CMakeFiles/qp_controller.dir/src/qp_controller_ros2_wrapper.cpp.o
+[ 88%] Building CXX object CMakeFiles/qp_core_benchmark.dir/src/qp_core_benchmark.cpp.o
+[ 92%] Building CXX object CMakeFiles/qp_controller.dir/src/qp_controller_main.cpp.o
+[ 96%] Linking CXX executable qp_core_benchmark
+[ 96%] Built target qp_core_benchmark
+[100%] Linking CXX executable qp_controller
+[100%] Built target qp_controller
+-- Install configuration: "Release"
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/qp_controller
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/qp_controller" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/ik_request_mux
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/ik_request_mux" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/joint_cmd_mux
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/joint_cmd_mux" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/qp_core_benchmark
+-- Set runtime path of "/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/qp_core_benchmark" to ""
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/libqp_controller_core.a
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/libdaqp_static.a
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/ik_request_base_offset.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/feedback_validation.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/service_request_trace.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/qp_controller_ros2_wrapper.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/wrapper_kinematics_view.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/include/marvin_qp_controller/qp_controller_core.hpp
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v2
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v2/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v2/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v2/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v2/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v2_920
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v2_920/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v2_920/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v2_920/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v2_920/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v1
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v1/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v1/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v1/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/skye_v1/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/rviz_ik_tester.rviz
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_680
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_680/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_680/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_680/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_680/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/robot_param_m3.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/robot_param_m6.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_750
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_750/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_750/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_750/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_750/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_615
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_615/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_615/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_615/robot_param.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/luna_v3_615/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/m6_pro
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/m6_pro/velocity_limits.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/m6_pro/ik_tasks.yaml
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/config/m6_pro/collision_pairs.json
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/lib/marvin_qp_controller/rviz_ik_tester.py
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/ament_index/resource_index/package_run_dependencies/marvin_qp_controller
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/ament_index/resource_index/parent_prefix_path/marvin_qp_controller
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/environment/ament_prefix_path.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/environment/ament_prefix_path.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/environment/path.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/environment/path.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/local_setup.bash
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/local_setup.sh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/local_setup.zsh
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/local_setup.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/package.dsv
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/ament_index/resource_index/packages/marvin_qp_controller
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/cmake/marvin_qp_controllerConfig.cmake
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/cmake/marvin_qp_controllerConfig-version.cmake
+-- Installing: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller/share/marvin_qp_controller/package.xml

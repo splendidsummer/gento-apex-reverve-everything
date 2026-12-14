@@ -1,0 +1,11 @@
+--- a/install/apex_backend/lib/python3.10/site-packages/apex_backend/topic_bridge.py	2026-11-11 08:39:32.563112003 +0800
++++ b/install/apex_backend/lib/python3.10/site-packages/apex_backend/topic_bridge.py	2026-11-11 08:39:32.589111656 +0800
+@@ -31,6 +31,8 @@
+     "info/arm_state",
+     "info/base_teleop/active_mode",
+     "info/base_local_state",
++    "info/gripper_feedback_L",
++    "info/gripper_feedback_R",
+     "info/robot_state",
+     "info/vr_connected",
+     "joint_states",

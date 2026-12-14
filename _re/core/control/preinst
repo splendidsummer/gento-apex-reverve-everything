@@ -1,0 +1,73 @@
+#!/bin/bash
+set -e
+
+case "${1:-}" in
+  upgrade)
+    APEX_ROOT=/opt/kernelmind/apex
+    STATE_DIR=/var/lib/apex
+    PREVIOUS_ENV="${STATE_DIR}/previous-release.env"
+    PREVIOUS_SERVICES="${STATE_DIR}/previous-services"
+    PREVIOUS_APEX_ENV="${STATE_DIR}/previous-apex.env"
+    PREVIOUS_STACK_ENV="${STATE_DIR}/previous-stack.env"
+    OLD_VERSION="${2:-legacy}"
+    SAFE_VERSION="$(printf '%s' "${OLD_VERSION}" | tr -c 'A-Za-z0-9.+~-' '_')"
+    BACKUP_DIR="${APEX_ROOT}/rollback/${SAFE_VERSION}"
+    SOURCE_RELEASE=""
+
+    mkdir -p "${STATE_DIR}"
+    rm -f "${PREVIOUS_ENV}" "${PREVIOUS_SERVICES}" "${PREVIOUS_APEX_ENV}" "${PREVIOUS_STACK_ENV}"
+    if [ -r /etc/apex/apex.env ]; then
+      cp -a /etc/apex/apex.env "${PREVIOUS_APEX_ENV}"
+      chmod 0600 "${PREVIOUS_APEX_ENV}"
+    fi
+    if [ -r /etc/apex/apex-stack.env ]; then
+      cp -a /etc/apex/apex-stack.env "${PREVIOUS_STACK_ENV}"
+      chmod 0600 "${PREVIOUS_STACK_ENV}"
+    fi
+    : >"${PREVIOUS_SERVICES}"
+    for unit in apex-stack apex-container-control apex-backend-host-control \
+      apex-backend apex-camera apex-dnsmasq apex-robot apex-teleop apex-tool; do
+      if systemctl is-active --quiet "${unit}.service" 2>/dev/null; then
+        printf '%s\n' "${unit}" >>"${PREVIOUS_SERVICES}"
+      fi
+    done
+    chmod 0600 "${PREVIOUS_SERVICES}"
+    if [ -L "${APEX_ROOT}/current" ]; then
+      SOURCE_RELEASE="$(readlink -f "${APEX_ROOT}/current" || true)"
+    elif [ -L "${APEX_ROOT}/install" ]; then
+      SOURCE_INSTALL="$(readlink -f "${APEX_ROOT}/install" || true)"
+      [ -n "${SOURCE_INSTALL}" ] && SOURCE_RELEASE="$(dirname "${SOURCE_INSTALL}")"
+    elif [ -d "${APEX_ROOT}/install" ]; then
+      SOURCE_RELEASE="${APEX_ROOT}"
+    fi
+
+    if [ -n "${SOURCE_RELEASE}" ] && [ -d "${SOURCE_RELEASE}/install" ]; then
+      # Same-version retries must preserve the immediately preceding release.
+      if [ -e "${BACKUP_DIR}" ]; then
+        BACKUP_DIR="$(mktemp -d "${APEX_ROOT}/rollback/${SAFE_VERSION}.XXXXXXXX")"
+      fi
+      if [ ! -e "${BACKUP_DIR}/install" ]; then
+        mkdir -p "${BACKUP_DIR}"
+        cp -aL "${SOURCE_RELEASE}/install" "${BACKUP_DIR}/install"
+        if [ -d "${SOURCE_RELEASE}/sdk" ]; then
+          cp -a "${SOURCE_RELEASE}/sdk" "${BACKUP_DIR}/sdk"
+        fi
+        if [ -d "${SOURCE_RELEASE}/runtime-image" ]; then
+          cp -a "${SOURCE_RELEASE}/runtime-image" "${BACKUP_DIR}/runtime-image"
+        fi
+        if [ -r "${SOURCE_RELEASE}/release-manifest.json" ]; then
+          cp -a "${SOURCE_RELEASE}/release-manifest.json" \
+            "${BACKUP_DIR}/release-manifest.json"
+        else
+          cat >"${BACKUP_DIR}/release-manifest.json" <<EOF
+{"schema_version":1,"version":"${OLD_VERSION}","legacy_backup":true}
+EOF
+        fi
+      fi
+      printf 'APEX_ROLLBACK_RELEASE=%s\n' "${BACKUP_DIR}" >"${PREVIOUS_ENV}"
+      chmod 0600 "${PREVIOUS_ENV}"
+    fi
+    ;;
+esac
+
+exit 0

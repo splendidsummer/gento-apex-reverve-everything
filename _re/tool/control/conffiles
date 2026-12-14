@@ -1,0 +1,12 @@
+/etc/apex/tool-selection.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/xhand.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/zy_gripper_rs485.yaml
+/etc/udev/rules.d/96-apex-rs485.rules
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/wuji.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/wuji2.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/wuji2_home_pose.json
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/dm_gripper_direct.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/can_direct.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/zy_gripper_direct.yaml
+/opt/kernelmind/apex_tool/install/share/apex_tool/config/can_zy_direct.yaml
+/etc/udev/rules.d/95-wujihand.rules

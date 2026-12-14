@@ -1,0 +1,22 @@
+camera_profile:
+  model: "d405"
+  input_width: 1280
+  input_height: 720
+  # Keep the current native RGB size for the per-camera H.264 output.
+  h264_output_width: 1280
+  h264_output_height: 720
+  fps: 30
+  fit_mode: "stretch"
+  v4l2:
+    backend: "direct"
+    io_mode: "mmap"
+    request_format: "UYVY"
+    decode_format: "YUYV"
+  depth:
+    enabled: true
+    request_format: "UYVY"
+    publish_raw: true
+    # Lossless 16UC1 PNG.  Level 1 favors real-time throughput (0..9).
+    png_level: 1
+  calibration:
+    enabled: false

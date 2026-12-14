@@ -1,0 +1,83 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found ament_index_cpp: 1.4.0 (/opt/ros/humble/share/ament_index_cpp/cmake)
+-- Found rclcpp: 16.0.17 (/opt/ros/humble/share/rclcpp/cmake)
+-- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+-- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+-- Found FastRTPS: /opt/ros/humble/include  
+-- Using RMW implementation 'rmw_fastrtps_cpp' as default
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found std_srvs: 4.9.0 (/opt/ros/humble/share/std_srvs/cmake)
+-- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+-- Found nav_msgs: 4.9.0 (/opt/ros/humble/share/nav_msgs/cmake)
+-- Found visualization_msgs: 4.9.0 (/opt/ros/humble/share/visualization_msgs/cmake)
+-- Found marvin_msgs: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/share/marvin_msgs/cmake)
+-- pinocchio_default FOUND. pinocchio_default at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_default.so
+-- pinocchio_parsers FOUND. pinocchio_parsers at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_parsers.so
+-- boost_filesystem FOUND. boost_filesystem at /lib/x86_64-linux-gnu/libboost_filesystem.so
+-- Found Boost: /usr/include (found version "1.74.0") found components: filesystem serialization system 
+-- eigenpy FOUND. eigenpy at /opt/ros/humble/lib/x86_64-linux-gnu/libeigenpy.so
+-- Checking for NumPy
+--   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+--   NUMPY_VERSION=1.21.5
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development.Module NumPy 
+-- PythonLibraryDirs: 
+-- PythonLibVersionString: 3.10.12
+-- Python site lib: lib/python3.10/site-packages
+-- Python include dirs: /usr/include/python3.10
+-- Checking for NumPy
+--   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+--   NUMPY_VERSION=1.21.5
+-- NumPy include dir: /usr/lib/python3/dist-packages/numpy/core/include
+-- Found Boost: /usr/include (found version "1.74.0") found components: python310 
+-- Default C++ standard: 201703
+-- Minimal C++ standard upgraded to 11
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- hpp-fcl FOUND. hpp-fcl at /opt/ros/humble/lib/x86_64-linux-gnu/libhpp-fcl.so
+-- Found Boost: /usr/include (found version "1.74.0") found components: chrono serialization filesystem 
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- C++ standard sufficient: Minimal required 11, currently defined: 17
+-- Found nlohmann_json: /usr/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.10.5") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller
+[  4%] Building CXX object CMakeFiles/ik_request_mux.dir/src/ik_request_mux_node.cpp.o
+[  8%] Building CXX object CMakeFiles/joint_cmd_mux.dir/src/joint_cmd_mux_node.cpp.o
+[ 12%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/auxiliary.c.o
+[ 16%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/avi.c.o
+[ 20%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/daqp.c.o
+[ 24%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/api.c.o
+[ 32%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/daqp_prox.c.o
+[ 32%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/bnb.c.o
+[ 36%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/eq_elim.c.o
+[ 40%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/factorization.c.o
+[ 44%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/hierarchical.c.o
+[ 48%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/presolve.c.o
+[ 52%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/utils.c.o
+[ 56%] Linking C static library libdaqp_static.a
+[ 56%] Built target daqp_static
+[ 60%] Building CXX object CMakeFiles/qp_controller_core.dir/src/ik_request_base_offset.cpp.o
+[ 64%] Building CXX object CMakeFiles/qp_controller_core.dir/src/wrapper_kinematics_view.cpp.o
+[ 68%] Building CXX object CMakeFiles/qp_controller_core.dir/src/qp_controller_core.cpp.o

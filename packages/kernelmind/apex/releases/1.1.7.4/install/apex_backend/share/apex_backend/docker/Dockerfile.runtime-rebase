@@ -1,0 +1,53 @@
+ARG ROS_BASE_IMAGE=ros:humble-ros-base-jammy
+FROM ${ROS_BASE_IMAGE}
+
+ARG APEX_RUNTIME_ABI=humble-r2
+ARG APEX_SUPPORTED_PLATFORMS=orin,thor
+ARG APEX_RUNTIME_ROLE=base
+ARG APEX_GENTO_SDK_BUILT_WITH=4.7.1
+ARG APEX_GENTO_SDK_ABI=4.7
+ARG APEX_GENTO_SDK_COMPATIBLE=>=4.7.0,<4.8.0
+ARG APEX_RUNTIME_PYTHON_VERSION=3.10
+ARG APEX_ROS_DISTRO=humble
+ARG APEX_COMPUTE_PLATFORM=orin
+
+ENV PYTHONNOUSERSITE=1 \
+    ROS_DISTRO=${APEX_ROS_DISTRO} \
+    APEX_RUNTIME_ABI=${APEX_RUNTIME_ABI}
+LABEL com.kernelmind.apex.runtime="true" \
+      com.kernelmind.apex.role="${APEX_RUNTIME_ROLE}" \
+      com.kernelmind.apex.runtime-abi="${APEX_RUNTIME_ABI}" \
+      com.kernelmind.apex.ros-distro="${APEX_ROS_DISTRO}" \
+      com.kernelmind.apex.supported-platforms="${APEX_SUPPORTED_PLATFORMS}" \
+      com.kernelmind.apex.architecture="arm64" \
+      com.kernelmind.apex.python-version="${APEX_RUNTIME_PYTHON_VERSION}" \
+      com.kernelmind.apex.gento-sdk-built-with="${APEX_GENTO_SDK_BUILT_WITH}" \
+      com.kernelmind.apex.gento-sdk-abi="${APEX_GENTO_SDK_ABI}" \
+      com.kernelmind.apex.gento-sdk-compatible="${APEX_GENTO_SDK_COMPATIBLE}" \
+      com.kernelmind.apex.gento-sdk-version="${APEX_GENTO_SDK_BUILT_WITH}"
+
+# Rebase is allowed only after build_runtime_image.sh verifies that the base is
+# dependency-only and already satisfies the exact Python/ROS/GStreamer lock.
+# Identity changes must not invalidate the dependency installation layers.
+ARG APEX_RUNTIME_VERSION
+ENV APEX_RUNTIME_VERSION=${APEX_RUNTIME_VERSION}
+LABEL com.kernelmind.apex.runtime-version="${APEX_RUNTIME_VERSION}"
+
+# SDK payload is release-owned; compatibility labels above describe consumers.
+LABEL com.kernelmind.apex.gento-sdk-owner="core" \
+      com.kernelmind.apex.gento-sdk-payload="absent"
+COPY sdk_payload.py /usr/local/lib/apex_sdk_payload.py
+COPY runtime-rootfs/ /
+COPY --chmod=0755 runtime-entrypoint.sh /usr/local/bin/apex-runtime-entrypoint
+RUN test -n "${APEX_RUNTIME_VERSION}" \
+    && ldconfig \
+    && printf '{"schema_version":3,"runtime_role":"%s","runtime_version":"%s","runtime_abi":"%s","module_api_abi":1,"gento_sdk_owner":"core","gento_sdk_payload":"absent","ros_distro":"%s","supported_platforms":["%s"],"architecture":"arm64","python_version":"%s","gento_sdk_built_with":"%s","gento_sdk_abi":"%s","gento_sdk_compatible":"%s"}\n' \
+      "${APEX_RUNTIME_ROLE}" "${APEX_RUNTIME_VERSION}" "${APEX_RUNTIME_ABI}" "${APEX_ROS_DISTRO}" \
+      "${APEX_SUPPORTED_PLATFORMS//,/\",\"}" "${APEX_RUNTIME_PYTHON_VERSION}" \
+      "${APEX_GENTO_SDK_BUILT_WITH}" "${APEX_GENTO_SDK_ABI}" \
+      "${APEX_GENTO_SDK_COMPATIBLE}" \
+      > /etc/apex-runtime-manifest.json
+
+WORKDIR /opt/kernelmind/apex
+ENTRYPOINT ["/usr/local/bin/apex-runtime-entrypoint"]
+CMD ["ros2", "run", "apex_backend", "backend"]

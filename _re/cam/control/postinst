@@ -1,0 +1,58 @@
+#!/bin/bash
+set -e
+if [ "${1:-}" = configure ]; then
+  /opt/kernelmind/apex_camera/bin/camera-migrate-legacy-unit
+  if command -v systemctl >/dev/null 2>&1; then
+    systemctl daemon-reload
+  fi
+  /opt/kernelmind/apex_camera/bin/camera-account-setup
+  /usr/bin/python3 /opt/kernelmind/apex_camera/module_config/install_config.py
+  set --
+  if [ "${DEBIAN_FRONTEND:-}" = noninteractive ] || ! ( : </dev/tty >/dev/tty ) 2>/dev/null; then
+    set -- --noninteractive
+  fi
+  if [ -n "${APEX_CAMERA_HEAD_MODEL:-}" ]; then
+    set -- "$@" --head "$APEX_CAMERA_HEAD_MODEL"
+  fi
+  if [ -n "${APEX_CAMERA_WRIST_MODEL:-}" ]; then
+    set -- "$@" --wrist "$APEX_CAMERA_WRIST_MODEL"
+  fi
+  if [ -n "${APEX_CAMERA_WRIST_LEFT_SOURCE:-}" ]; then
+    set -- "$@" --wrist-left-source "$APEX_CAMERA_WRIST_LEFT_SOURCE"
+  fi
+  if [ -n "${APEX_CAMERA_WRIST_RIGHT_SOURCE:-}" ]; then
+    set -- "$@" --wrist-right-source "$APEX_CAMERA_WRIST_RIGHT_SOURCE"
+  fi
+  if [ -n "${APEX_CAMERA_WRIST_LEFT_DEPTH_SOURCE:-}" ]; then
+    set -- "$@" --wrist-left-depth-source "$APEX_CAMERA_WRIST_LEFT_DEPTH_SOURCE"
+  fi
+  if [ -n "${APEX_CAMERA_WRIST_RIGHT_DEPTH_SOURCE:-}" ]; then
+    set -- "$@" --wrist-right-depth-source "$APEX_CAMERA_WRIST_RIGHT_DEPTH_SOURCE"
+  fi
+  /usr/bin/python3 /opt/kernelmind/apex_camera/module_config/configure_camera.py "$@"
+  /usr/bin/python3 /opt/kernelmind/apex_camera/module_config/configure_d405.py
+  /usr/sbin/visudo -cf /etc/sudoers.d/apex-camera
+  if [ -d /run/udev ]; then
+    udevadm control --reload-rules
+    # Apply only supported USB cameras already plugged in.
+    udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=8086 --attr-match=idProduct=0b07
+    udevadm trigger --action=add --subsystem-match=usb --attr-match=idVendor=8086 --attr-match=idProduct=0b5b
+    udevadm trigger --action=add --subsystem-match=video4linux --property-match='ID_PATH=platform-tegra-capture-vi*'
+    udevadm trigger --action=add --subsystem-match=video4linux --property-match=ID_VENDOR_ID=8086 --property-match=ID_MODEL_ID=0b07
+    udevadm trigger --action=add --subsystem-match=video4linux --property-match=ID_VENDOR_ID=8086 --property-match=ID_MODEL_ID=0b5b
+    udevadm settle --timeout=10
+  fi
+fi
+OVERLAY_ROOT=/opt/kernelmind/apex/camera
+if command -v systemctl >/dev/null 2>&1; then
+  systemctl daemon-reload || true
+fi
+
+if [ -d /opt/kernelmind/apex_camera/python/vendor ]; then
+  env PYTHONPATH=/opt/kernelmind/apex_camera/python/vendor PYTHONNOUSERSITE=1 \
+    /usr/bin/python3 -c 'import pathlib, websockets; assert websockets.__version__ == "10.4"; assert pathlib.Path("/opt/kernelmind/apex_camera/python/vendor") in pathlib.Path(websockets.__file__).resolve().parents' || true
+fi
+
+echo "KernelMind Orin Camera delivery installed."
+echo "Default execution: Docker (apex-camera-docker.service); not started"
+echo "Start with: sudo apexctl start camera"

@@ -1,0 +1,20 @@
+/tj/omni_gripper_motor_node:
+  ros__parameters:
+    left_can_interface: can0
+    right_can_interface: can1
+    left_motor_id: 8
+    right_motor_id: 9
+    control_rate_hz: 50.0
+    feedback_rate_hz: 50.0
+    rx_frames_per_cycle: 32
+    vel_cmd: 30.0
+    acc_cmd: 30.0
+    dec_cmd: 30.0
+    current_limit: 2000.0
+    Motor1_min_pos: 0.0
+    Motor1_max_pos: 1.0
+    Motor2_min_pos: 0.0
+    Motor2_max_pos: 1.0
+    auto_calibrate: false
+    auto_flip: false
+    zero_force_on_shutdown: true

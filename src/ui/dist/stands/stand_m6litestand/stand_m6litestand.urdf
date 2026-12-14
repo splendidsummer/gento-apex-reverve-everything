@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 纯支架（无臂）—— 供 assembleStand 任意臂模板拼装。肩轴固定（X 轴），mount_left/right = 肩轴心 -->
+<robot name="stand_m6litestand">
+  <link name="base_link">
+    <visual>
+      <origin rpy="0 0 0" xyz="0 0 0"/>
+      <geometry>
+        <mesh filename="package://marvin_description/pro_m6s_lite_615_m6litestand/meshes/base_link.STL"/>
+      </geometry>
+      <material name="m6litestand_base_material">
+        <color rgba="0.80000392 0.80000392 0.80000392 1"/>
+      </material>
+    </visual>
+  </link>
+  <link name="mount_left"/>
+  <joint name="mount_to_left" type="fixed">
+    <parent link="base_link"/>
+    <child link="mount_left"/>
+    <origin rpy="-1.5708 0 -1.5708" xyz="0.2056 0 1.121"/>
+  </joint>
+  <link name="mount_right"/>
+  <joint name="mount_to_right" type="fixed">
+    <parent link="base_link"/>
+    <child link="mount_right"/>
+    <origin rpy="1.5708 0 -1.5708" xyz="-0.2056 0 1.121"/>
+  </joint>
+</robot>

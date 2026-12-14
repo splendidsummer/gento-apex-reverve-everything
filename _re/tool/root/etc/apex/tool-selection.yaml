@@ -1,0 +1,5 @@
+# Legacy migration input only. Normal operation uses ~/.tj_config/apex-tool/config.yaml.
+# Keep the old conffile so existing extra-profile/transport selections can be imported once.
+schema_version: 1
+tool_type: core
+transport: bridge

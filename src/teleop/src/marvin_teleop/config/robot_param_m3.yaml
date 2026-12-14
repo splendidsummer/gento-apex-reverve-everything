@@ -1,0 +1,42 @@
+/**:
+  ros__parameters:
+    use_incremental_hand_targets: false
+    robot_ip: 192.168.10.190
+    left_joints:
+      - Joint1_L
+      - Joint2_L
+      - Joint3_L
+      - Joint4_L
+      - Joint5_L
+      - Joint6_L
+      - Joint7_L
+    right_joints:
+      - Joint1_R
+      - Joint2_R
+      - Joint3_R
+      - Joint4_R
+      - Joint5_R
+      - Joint6_R
+      - Joint7_R
+    left_base_name: Base_L
+    right_base_name: Base_R
+    eef_name_left: Joint7_L
+    eef_name_right: Joint7_R
+    elbow_ref_dir: [0.0, 0.75, 0.75]
+    robot_height: 1.5
+    body_retarget_mode: per_segment
+    human_scale_table:
+      head: 0.6
+      pelvis: 0.6
+      left_hip: 0.6
+      right_hip: 0.6
+      left_knee: 0.6
+      right_knee: 0.6
+      left_foot: 0.6
+      right_foot: 0.6
+      left_shoulder: 0.6
+      right_shoulder: 0.6
+      left_elbow: 0.6
+      right_elbow: 0.6
+      left_hand: 0.6
+      right_hand: 0.6

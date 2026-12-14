@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "overlay_version": "1.3.3",
+  "runtime_role": "camera",
+  "compute_platform": "orin",
+  "l4t_family": "36.4",
+  "cuda_major": "12",
+  "camera_image": "teleoperation-apex-camera:1.0.0-orin-cuda12",
+  "ros_distro": "humble",
+  "architecture": "arm64",
+  "files": [
+    {
+      "path": "image.env",
+      "sha256": "7538e30385c7dd55151655c5645335608d1da2e3729cd681f775d6bc03ae06c9"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+== roslib topic/service
+== base vars
+yb = `${Ps.APEX_API_BASE_URL}/record`,Jw="[Record:API]"
+ME = `${Ps.APEX_API_BASE_URL}/replay`
+vb = Ps.GENTO_REPLAY_API_BASE_URL
+ag = Ps.APEX_API_BASE_URL,hY=({robotStarted:i,setRobotStarted:e,robotServiceActive:t=!0,isGento:n=!1,currentInputMode:s,onInputModeChange:a,inputModeLoading:l=!1,cur
+== ws paths
+/teleop/control
+/topics
+api /record
+api /replay
+API_BASE_URL /record
+API_BASE_URL /replay

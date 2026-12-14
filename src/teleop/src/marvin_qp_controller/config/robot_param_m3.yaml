@@ -1,0 +1,8 @@
+/**:
+  ros__parameters:
+    control_frequency_hz: 250.0
+    body_joint_num: 6
+    mink_scene_file: scene_teleop_ultra.xml
+    ik_tasks_file: luna_v2/ik_tasks.yaml
+    collision_pairs_file: collision_pairs_ultra.json
+    velocity_limits_file: velocity_limits_ultra.json

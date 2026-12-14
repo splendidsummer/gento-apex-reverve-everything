@@ -1,0 +1,46 @@
+CMake Warning at /usr/share/cmake-3.22/Modules/FindBoost.cmake:2201 (message):
+  No header defined for python310; skipping header check (note: header-only
+  libraries have no designated component)
+Call Stack (most recent call first):
+  /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/boost.cmake:148 (find_package)
+  /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/eigenpyConfig.cmake:149 (SEARCH_FOR_BOOST_PYTHON)
+  /usr/share/cmake-3.22/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+  /opt/ros/humble/lib/x86_64-linux-gnu/cmake/pinocchio/pinocchioConfig.cmake:161 (find_dependency)
+  CMakeLists.txt:24 (find_package)
+
+
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    GENTO_SDK_ROOT
+
+
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp: In member function ‘void marvin_qp_controller::IkRequestBaseOffset::update_from_request(const IKRequest&, const string&)’:
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:125:19: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘pelvis’
+  125 |     sample << msg.pelvis.position.x, msg.pelvis.position.y, 0.0;
+      |                   ^~~~~~
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:125:42: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘pelvis’
+  125 |     sample << msg.pelvis.position.x, msg.pelvis.position.y, 0.0;
+      |                                          ^~~~~~
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:130:26: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘left_foot’; did you mean ‘left_foot_pose’?
+  130 |     const auto & l = msg.left_foot.position;
+      |                          ^~~~~~~~~
+      |                          left_foot_pose
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:131:26: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘right_foot’; did you mean ‘right_foot_pose’?
+  131 |     const auto & r = msg.right_foot.position;
+      |                          ^~~~~~~~~~
+      |                          right_foot_pose
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:144:39: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘left_foot’; did you mean ‘left_foot_pose’?
+  144 |     const double yaw_l = pose_yaw(msg.left_foot);
+      |                                       ^~~~~~~~~
+      |                                       left_foot_pose
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:145:39: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘right_foot’; did you mean ‘right_foot_pose’?
+  145 |     const double yaw_r = pose_yaw(msg.right_foot);
+      |                                       ^~~~~~~~~~
+      |                                       right_foot_pose
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp: At global scope:
+/home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:22:8: warning: ‘double marvin_qp_controller::{anonymous}::pose_yaw(const Pose&)’ defined but not used [-Wunused-function]
+   22 | double pose_yaw(const geometry_msgs::msg::Pose & p)
+      |        ^~~~~~~~
+gmake[2]: *** [CMakeFiles/qp_controller_core.dir/build.make:90: CMakeFiles/qp_controller_core.dir/src/ik_request_base_offset.cpp.o] Error 1
+gmake[2]: *** Waiting for unfinished jobs....

@@ -1,0 +1,18 @@
+camera_profile:
+  model: zedx_one_s_fisheye
+  input_width: 1920
+  input_height: 1200
+  h264_output_width: 1920
+  h264_output_height: 1200
+  fps: 30
+  fit_mode: contain
+  csi:
+    ae_antibanding: 0
+    wb_mode: 1
+    ae_lock: false
+    awb_lock: false
+  depth:
+    enabled: false
+  # Preserve the original fisheye image; SH5 calibration must not be reused.
+  calibration:
+    enabled: false

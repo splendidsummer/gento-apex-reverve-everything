@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<!-- Fullscreen video viewer — standalone lightweight WebRTC player -->
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全屏视频</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    height: 100vh;
+    width: 100vw;
+    cursor: none;
+  }
+
+  /* ── Video layer ── */
+  #video-container {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+  #video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+  /* Camera crop mode */
+  #video-container.cropped video {
+    object-fit: fill;
+    transform: scale(2);
+  }
+  #video-container.crop-cam1 video { transform-origin: 0 0; }
+  #video-container.crop-cam2 video { transform-origin: 100% 0; }
+  #video-container.crop-cam3 video { transform-origin: 0 100%; }
+  #video-container.crop-cam4 video { transform-origin: 100% 100%; }
+
+  /* ── Status indicator (top center, shown while connecting) ── */
+  #top-status {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.12);
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  #top-status.ok { opacity: 0; }
+  #top-status .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+    position: relative;
+    top: -1px;
+  }
+  #top-status .dot.amber { background: #f59e0b; animation: pulse 1.5s ease-in-out infinite; }
+  #top-status .dot.green { background: #22c55e; }
+  #top-status .dot.red   { background: #ef4444; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.4; }
+  }
+
+  /* ── REC badge (top center) ── */
+  #rec-badge {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 25;
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 20px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(239,68,68,0.3);
+    pointer-events: none;
+  }
+  #rec-badge.active { display: flex; }
+  #rec-badge .rec-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #ef4444;
+    animation: pulse 1s ease-in-out infinite;
+    box-shadow: 0 0 12px rgba(239,68,68,0.6);
+  }
+  #rec-badge .rec-text {
+    color: #f87171;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── Floating control bar (bottom) ── */
+  #float-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,0.10);
+    transition: opacity 0.4s ease;
+  }
+  #float-bar.hidden { opacity: 0; pointer-events: none; }
+
+  #float-bar .left, #float-bar .right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons */
+  #float-bar button {
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    padding: 8px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    white-space: nowrap;
+  }
+  #float-bar button:hover {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border-color: rgba(255,255,255,0.3);
+  }
+  #float-bar button.active {
+    background: rgba(99,102,241,0.6);
+    color: #fff;
+    border-color: rgba(99,102,241,0.7);
+  }
+  #float-bar button.exit {
+    background: rgba(239,68,68,0.55);
+    border-color: rgba(239,68,68,0.4);
+    color: #fff;
+  }
+  #float-bar button.exit:hover {
+    background: rgba(239,68,68,0.75);
+  }
+
+  /* Stats text */
+  #float-bar .stats-text {
+    color: rgba(255,255,255,0.55);
+    font-size: 11px;
+    font-family: 'SF Mono', 'Cascadia Code', 'Consolas', monospace;
+  }
+</style>
+</head>
+<body>
+
+<div id="top-status"><span class="dot amber"></span><span id="top-status-text">连接中...</span></div>
+
+<div id="rec-badge">
+  <span class="rec-dot"></span>
+  <span class="rec-text">REC</span>
+</div>
+
+<div id="video-container">
+  <video id="main-video" autoplay playsinline muted disablepictureinpicture></video>
+</div>
+
+<div id="float-bar">
+  <div class="left">
+    <button class="exit" onclick="closeWindow()" title="退出全屏 (Esc)">✕ 退出全屏</button>
+    <button class="active" data-cam="all" onclick="selectCamera('all')">四路</button>
+    <button data-cam="1" onclick="selectCamera(1)">CAM 1</button>
+    <button data-cam="2" onclick="selectCamera(2)">CAM 2</button>
+    <button data-cam="3" onclick="selectCamera(3)">CAM 3</button>
+    <button data-cam="4" onclick="selectCamera(4)">CAM 4</button>
+  </div>
+  <div class="right">
+    <span class="stats-text" id="stats-brief"></span>
+  </div>
+</div>
+
+<script>
+// ─── quickview_link protocol ───
+const MSG = {
+  CLIENT_LOGIN:     212,
+  CLIENT_MESSAGE:   215,
+  CLIENT_SUBSCRIBE: 217,
+  SIGNAL_LOGIN:     318,
+  SIGNAL_MESSAGE:   319,
+  SIGNAL_SUBSCRIBE: 321,
+  SIGNAL_SUBSCRIBER_DISCONNECTED: 322,
+};
+
+let ws = null, pc = null, streamId = '';
+let currentCamera = 'all';
+let connected = false;
+
+// ─── DOM refs ───
+const topStatus  = document.getElementById('top-status');
+const statusText = document.getElementById('top-status-text');
+const statusDot  = topStatus.querySelector('.dot');
+const videoEl    = document.getElementById('main-video');
+const videoCtn   = document.getElementById('video-container');
+const floatBar   = document.getElementById('float-bar');
+const statsBrief = document.getElementById('stats-brief');
+
+function setStatus(text, cls) {
+  statusText.textContent = text;
+  statusDot.className = 'dot ' + (cls || 'amber');
+  topStatus.classList.toggle('ok', cls === 'green');
+}
+
+// ─── Floating bar auto-hide ───
+let hideTimer = null;
+function resetHideTimer() {
+  floatBar.classList.remove('hidden');
+  document.body.style.cursor = 'default';
+  if (hideTimer) clearTimeout(hideTimer);
+  hideTimer = setTimeout(function() {
+    floatBar.classList.add('hidden');
+    document.body.style.cursor = 'none';
+  }, 3000);
+}
+document.addEventListener('mousemove', resetHideTimer);
+document.addEventListener('mousedown', resetHideTimer);
+resetHideTimer();
+
+// ─── Camera selector ───
+function selectCamera(cam) {
+  currentCamera = cam;
+  videoCtn.classList.remove('cropped', 'crop-cam1', 'crop-cam2', 'crop-cam3', 'crop-cam4');
+  if (cam !== 'all') {
+    videoCtn.classList.add('cropped', 'crop-cam' + cam);
+  }
+  // Update button active states
+  document.querySelectorAll('#float-bar button[data-cam]').forEach(function(btn) {
+    btn.classList.toggle('active', btn.dataset.cam == cam);
+  });
+}
+
+// ─── Close window ───
+function closeWindow() {
+  window.close();
+}
+
+// ESC key to close
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeWindow();
+});
+
+// ─── Cross-window communication (BroadcastChannel) ───
+var bc = new BroadcastChannel('apex-teleop');
+var recBadge = document.getElementById('rec-badge');
+
+// Receive recording status from main page
+bc.addEventListener('message', function(event) {
+  if (event.data && event.data.type === 'recording-status') {
+    recBadge.classList.toggle('active', event.data.isRecording);
+  }
+});
+
+// F8 → toggle recording (forward to main page)
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'F8') {
+    e.preventDefault();
+    bc.postMessage({ type: 'record-toggle' });
+  }
+});
+
+// ─── WebRTC signaling ───
+function send(obj) {
+  if (ws && ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(obj));
+}
+
+function createPeerConnection() {
+  pc = new RTCPeerConnection({
+    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+  });
+
+  pc.ontrack = function(event) {
+    console.log('[WebRTC] track received:', event.track.kind, event.track.id);
+    if (event.receiver && event.receiver.playoutDelayHint !== undefined) {
+      event.receiver.playoutDelayHint = 0;
+      console.log('[WebRTC] playoutDelayHint set to 0');
+    }
+    if (event.track.kind === 'video') {
+      var stream = new MediaStream();
+      stream.addTrack(event.track);
+      videoEl.srcObject = stream;
+      connected = true;
+      setStatus('已连接', 'green');
+      startStatsPolling();
+    }
+  };
+
+  pc.onicecandidate = function(event) {
+    if (event.candidate) {
+      send({
+        message_id: MSG.CLIENT_MESSAGE,
+        type: 1,
+        body: {
+          candidate: event.candidate.candidate,
+          mid: event.candidate.sdpMid,
+          mLineIndex: event.candidate.sdpMLineIndex,
+        },
+        stream_id: streamId,
+      });
+    }
+  };
+
+  pc.oniceconnectionstatechange = function() {
+    console.log('[WebRTC] ICE:', pc.iceConnectionState);
+    if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed') {
+      setStatus('连接断开', 'red');
+      connected = false;
+      stopStatsPolling();
+    }
+  };
+}
+
+async function handleOffer(sdp) {
+  console.log('[WebRTC] offer received');
+  if (!pc) createPeerConnection();
+  await pc.setRemoteDescription(new RTCSessionDescription({ type: 'offer', sdp: sdp }));
+  var answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  send({ message_id: MSG.CLIENT_MESSAGE, type: 0, body: answer.sdp, stream_id: streamId });
+}
+
+function handleCandidate(body) {
+  if (!pc) return;
+  pc.addIceCandidate(new RTCIceCandidate({
+    candidate: body.candidate,
+    sdpMid: body.mid,
+    sdpMLineIndex: body.mLineIndex,
+  })).catch(function(){});
+}
+
+function start(addr, roomId) {
+  if (ws) stop();
+  setStatus('连接中...', 'amber');
+
+  ws = new WebSocket(addr);
+
+  ws.onopen = function() {
+    console.log('[Signaling] connected');
+    send({ message_id: MSG.CLIENT_LOGIN, peer_name: 'fs_puller_' + Date.now() });
+  };
+
+  ws.onmessage = function(event) {
+    var msg;
+    try { msg = JSON.parse(event.data); } catch(e) { return; }
+
+    switch (msg.message_id) {
+      case MSG.SIGNAL_LOGIN:
+        if (msg.code === 0) {
+          setStatus('订阅中...', 'amber');
+          send({ message_id: MSG.CLIENT_SUBSCRIBE, type: 0, channel_id: roomId });
+        } else {
+          setStatus('登录失败', 'red');
+        }
+        break;
+
+      case MSG.SIGNAL_SUBSCRIBE:
+        streamId = msg.stream_id || '';
+        if (msg.code === 1) {
+          setStatus('等待推流...', 'amber');
+          createPeerConnection();
+        } else if (msg.code !== 0) {
+          setStatus('订阅失败', 'red');
+        }
+        break;
+
+      case MSG.SIGNAL_MESSAGE:
+        if (msg.type === 0) handleOffer(msg.body);
+        else if (msg.type === 1) handleCandidate(msg.body);
+        break;
+
+      case MSG.SIGNAL_SUBSCRIBER_DISCONNECTED:
+        setStatus('推流端断开', 'red');
+        connected = false;
+        stopStatsPolling();
+        break;
+    }
+  };
+
+  ws.onclose = function() {
+    setStatus('未连接', 'red');
+    connected = false;
+    stopStatsPolling();
+  };
+
+  ws.onerror = function() {
+    setStatus('连接错误', 'red');
+  };
+}
+
+function stop() {
+  stopStatsPolling();
+  if (pc) { pc.close(); pc = null; }
+  if (ws) { ws.close(); ws = null; }
+  videoEl.srcObject = null;
+  connected = false;
+}
+
+// ─── Stats (brief display in float bar) ───
+var statsTimer = null;
+var prevBytes = null;
+var prevTs = null;
+
+function pollStats() {
+  if (!pc) return;
+  pc.getStats(null).then(function(stats) {
+    stats.forEach(function(r) {
+      if (r.type === 'inbound-rtp' && r.kind === 'video') {
+        var parts = [];
+        // Bitrate
+        if (prevBytes !== null && prevTs !== null) {
+          var bps = (r.bytesReceived - prevBytes) * 8 / ((r.timestamp - prevTs) / 1000);
+          parts.push((bps / 1e6).toFixed(2) + ' Mbps');
+        }
+        prevBytes = r.bytesReceived;
+        prevTs = r.timestamp;
+        // FPS
+        if (r.framesPerSecond) parts.push(Math.round(r.framesPerSecond) + ' fps');
+        // Resolution
+        if (r.frameWidth && r.frameHeight) parts.push(r.frameWidth + '×' + r.frameHeight);
+        // Jitter buffer delay
+        if (r.jitterBufferDelay && r.jitterBufferEmittedCount) {
+          var jbMs = (r.jitterBufferDelay / r.jitterBufferEmittedCount * 1000).toFixed(1);
+          parts.push('JB ' + jbMs + 'ms');
+        }
+        statsBrief.textContent = parts.join(' · ');
+      }
+    });
+  }).catch(function(){});
+}
+
+function startStatsPolling() {
+  if (statsTimer) return;
+  statsTimer = setInterval(pollStats, 2000);
+}
+
+function stopStatsPolling() {
+  if (statsTimer) { clearInterval(statsTimer); statsTimer = null; }
+  prevBytes = null;
+  prevTs = null;
+}
+
+// ─── Auto-connect from URL params ───
+(function autoConnect() {
+  var params = new URLSearchParams(window.location.search);
+  var host = params.get('host');
+  var stream = params.get('stream') || '/11';
+  if (host) {
+    var addr = 'ws://' + host + ':8554';
+    var roomId = stream[0] === '/' ? stream.slice(1) : stream;
+    setTimeout(function() { start(addr, roomId); }, 100);
+  }
+})();
+</script>
+</body>
+</html>

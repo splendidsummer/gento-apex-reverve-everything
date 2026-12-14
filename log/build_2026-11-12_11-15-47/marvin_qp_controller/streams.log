@@ -1,0 +1,139 @@
+[0.011s] Invoking command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller -DCMAKE_BUILD_TYPE=Release -DGENTO_SDK_ROOT=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/gsdk -DCMAKE_INSTALL_PREFIX=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller
+[0.065s] -- The C compiler identification is GNU 11.4.0
+[0.121s] -- The CXX compiler identification is GNU 11.4.0
+[0.128s] -- Detecting C compiler ABI info
+[0.194s] -- Detecting C compiler ABI info - done
+[0.203s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.203s] -- Detecting C compile features
+[0.203s] -- Detecting C compile features - done
+[0.207s] -- Detecting CXX compiler ABI info
+[0.282s] -- Detecting CXX compiler ABI info - done
+[0.294s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.294s] -- Detecting CXX compile features
+[0.295s] -- Detecting CXX compile features - done
+[0.299s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.465s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.563s] -- Found ament_index_cpp: 1.4.0 (/opt/ros/humble/share/ament_index_cpp/cmake)
+[0.566s] -- Found rclcpp: 16.0.17 (/opt/ros/humble/share/rclcpp/cmake)
+[0.620s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.626s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.635s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.648s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.665s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.717s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[0.720s] -- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[0.806s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[0.841s] -- Found FastRTPS: /opt/ros/humble/include  
+[0.885s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.897s] -- Looking for pthread.h
+[0.966s] -- Looking for pthread.h - found
+[0.967s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.035s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.037s] -- Found Threads: TRUE  
+[1.099s] -- Found std_srvs: 4.9.0 (/opt/ros/humble/share/std_srvs/cmake)
+[1.112s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[1.150s] -- Found nav_msgs: 4.9.0 (/opt/ros/humble/share/nav_msgs/cmake)
+[1.171s] -- Found visualization_msgs: 4.9.0 (/opt/ros/humble/share/visualization_msgs/cmake)
+[1.194s] -- Found marvin_msgs: 0.0.0 (/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/share/marvin_msgs/cmake)
+[1.213s] -- pinocchio_default FOUND. pinocchio_default at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_default.so
+[1.213s] -- pinocchio_parsers FOUND. pinocchio_parsers at /opt/ros/humble/lib/x86_64-linux-gnu/libpinocchio_parsers.so
+[1.213s] -- boost_filesystem FOUND. boost_filesystem at /lib/x86_64-linux-gnu/libboost_filesystem.so
+[1.273s] -- Found Boost: /usr/include (found version "1.74.0") found components: filesystem serialization system 
+[1.275s] -- eigenpy FOUND. eigenpy at /opt/ros/humble/lib/x86_64-linux-gnu/libeigenpy.so
+[1.301s] -- Checking for NumPy
+[1.606s] --   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+[1.744s] --   NUMPY_VERSION=1.21.5
+[2.152s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter Development.Module NumPy 
+[2.153s] -- PythonLibraryDirs: 
+[2.154s] -- PythonLibVersionString: 3.10.12
+[2.178s] -- Python site lib: lib/python3.10/site-packages
+[2.178s] -- Python include dirs: /usr/include/python3.10
+[2.228s] -- Checking for NumPy
+[2.356s] --   NUMPY_INCLUDE_DIRS=/usr/lib/python3/dist-packages/numpy/core/include
+[2.482s] --   NUMPY_VERSION=1.21.5
+[2.482s] -- NumPy include dir: /usr/lib/python3/dist-packages/numpy/core/include
+[2.490s] CMake Warning at /usr/share/cmake-3.22/Modules/FindBoost.cmake:2201 (message):
+[2.490s]   No header defined for python310; skipping header check (note: header-only
+[2.490s]   libraries have no designated component)
+[2.490s] Call Stack (most recent call first):
+[2.490s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/boost.cmake:148 (find_package)
+[2.490s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/eigenpy/eigenpyConfig.cmake:149 (SEARCH_FOR_BOOST_PYTHON)
+[2.490s]   /usr/share/cmake-3.22/Modules/CMakeFindDependencyMacro.cmake:47 (find_package)
+[2.491s]   /opt/ros/humble/lib/x86_64-linux-gnu/cmake/pinocchio/pinocchioConfig.cmake:161 (find_dependency)
+[2.491s]   CMakeLists.txt:24 (find_package)
+[2.491s] 
+[2.491s] 
+[2.499s] -- Found Boost: /usr/include (found version "1.74.0") found components: python310 
+[2.874s] -- Default C++ standard: 201703
+[2.874s] -- Minimal C++ standard upgraded to 11
+[2.874s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.877s] -- hpp-fcl FOUND. hpp-fcl at /opt/ros/humble/lib/x86_64-linux-gnu/libhpp-fcl.so
+[2.901s] -- Found Boost: /usr/include (found version "1.74.0") found components: chrono serialization filesystem 
+[2.907s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.908s] -- C++ standard sufficient: Minimal required 11, currently defined: 17
+[2.916s] -- Found nlohmann_json: /usr/lib/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.10.5") 
+[3.039s] -- Configuring done
+[3.085s] -- Generating done
+[3.088s] CMake Warning:
+[3.088s]   Manually-specified variables were not used by the project:
+[3.088s] 
+[3.089s]     GENTO_SDK_ROOT
+[3.089s] 
+[3.089s] 
+[3.100s] -- Build files have been written to: /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller
+[3.119s] Invoked command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller' returned '0': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller -DCMAKE_BUILD_TYPE=Release -DGENTO_SDK_ROOT=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/gsdk -DCMAKE_INSTALL_PREFIX=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_qp_controller
+[3.122s] Invoking command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller -- -j8 -l8
+[3.190s] [  4%] Building CXX object CMakeFiles/joint_cmd_mux.dir/src/joint_cmd_mux_node.cpp.o
+[3.193s] [  8%] Building CXX object CMakeFiles/ik_request_mux.dir/src/ik_request_mux_node.cpp.o
+[3.194s] [ 12%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/api.c.o
+[3.194s] [ 16%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/avi.c.o
+[3.202s] [ 20%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/daqp.c.o
+[3.202s] [ 24%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/daqp_prox.c.o
+[3.206s] [ 28%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/auxiliary.c.o
+[3.207s] [ 32%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/bnb.c.o
+[3.499s] [ 36%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/eq_elim.c.o
+[3.729s] [ 40%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/factorization.c.o
+[3.851s] [ 44%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/hierarchical.c.o
+[4.003s] [ 48%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/presolve.c.o
+[4.035s] [ 52%] Building C object CMakeFiles/daqp_static.dir/third_party/daqp/src/utils.c.o
+[7.185s] [ 56%] Linking C static library libdaqp_static.a
+[7.356s] [ 56%] Built target daqp_static
+[7.394s] [ 64%] Building CXX object CMakeFiles/qp_controller_core.dir/src/wrapper_kinematics_view.cpp.o
+[7.394s] [ 64%] Building CXX object CMakeFiles/qp_controller_core.dir/src/qp_controller_core.cpp.o
+[7.394s] [ 68%] Building CXX object CMakeFiles/qp_controller_core.dir/src/ik_request_base_offset.cpp.o
+[13.575s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp: In member function ‘void marvin_qp_controller::IkRequestBaseOffset::update_from_request(const IKRequest&, const string&)’:
+[13.575s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:125:19: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘pelvis’
+[13.575s]   125 |     sample << msg.pelvis.position.x, msg.pelvis.position.y, 0.0;
+[13.576s]       |                   ^~~~~~
+[13.576s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:125:42: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘pelvis’
+[13.576s]   125 |     sample << msg.pelvis.position.x, msg.pelvis.position.y, 0.0;
+[13.576s]       |                                          ^~~~~~
+[13.576s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:130:26: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘left_foot’; did you mean ‘left_foot_pose’?
+[13.576s]   130 |     const auto & l = msg.left_foot.position;
+[13.576s]       |                          ^~~~~~~~~
+[13.576s]       |                          left_foot_pose
+[13.577s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:131:26: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘right_foot’; did you mean ‘right_foot_pose’?
+[13.577s]   131 |     const auto & r = msg.right_foot.position;
+[13.577s]       |                          ^~~~~~~~~~
+[13.577s]       |                          right_foot_pose
+[13.628s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:144:39: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘left_foot’; did you mean ‘left_foot_pose’?
+[13.628s]   144 |     const double yaw_l = pose_yaw(msg.left_foot);
+[13.628s]       |                                       ^~~~~~~~~
+[13.629s]       |                                       left_foot_pose
+[13.629s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:145:39: error: ‘const IKRequest’ {aka ‘const struct marvin_msgs::msg::IKRequest_<std::allocator<void> >’} has no member named ‘right_foot’; did you mean ‘right_foot_pose’?
+[13.629s]   145 |     const double yaw_r = pose_yaw(msg.right_foot);
+[13.629s]       |                                       ^~~~~~~~~~
+[13.629s]       |                                       right_foot_pose
+[14.757s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp: At global scope:
+[14.757s] /home/summer/Projects/gento-apex-1.1.7.4g/src/teleop/src/marvin_qp_controller/src/ik_request_base_offset.cpp:22:8: warning: ‘double marvin_qp_controller::{anonymous}::pose_yaw(const Pose&)’ defined but not used [-Wunused-function]
+[14.757s]    22 | double pose_yaw(const geometry_msgs::msg::Pose & p)
+[14.757s]       |        ^~~~~~~~
+[14.803s] gmake[2]: *** [CMakeFiles/qp_controller_core.dir/build.make:90: CMakeFiles/qp_controller_core.dir/src/ik_request_base_offset.cpp.o] Error 1
+[14.803s] gmake[2]: *** Waiting for unfinished jobs....
+[35.251s] [ 72%] Linking CXX executable ik_request_mux
+[35.497s] [ 72%] Built target ik_request_mux
+[54.009s] [ 76%] Linking CXX executable joint_cmd_mux
+[54.406s] [ 76%] Built target joint_cmd_mux
+[89.494s] gmake[1]: *** [CMakeFiles/Makefile2:190: CMakeFiles/qp_controller_core.dir/all] Error 2
+[89.495s] gmake: *** [Makefile:146: all] Error 2
+[89.497s] Invoked command in '/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller' returned '2': AMENT_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs:/opt/ros/humble CONDA_PROMPT_MODIFIER=(base) LD_LIBRARY_PATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/lib:${LD_LIBRARY_PATH} PYTHONPATH=/home/summer/Projects/gento-apex-1.1.7.4g/build/x86/install/marvin_msgs/local/lib/python3.10/dist-packages:${PYTHONPATH} /usr/bin/cmake --build /home/summer/Projects/gento-apex-1.1.7.4g/build/x86/build/marvin_qp_controller -- -j8 -l8

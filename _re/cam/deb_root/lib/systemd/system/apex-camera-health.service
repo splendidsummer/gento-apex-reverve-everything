@@ -1,0 +1,18 @@
+[Unit]
+Description=Apex Camera read-only health check as Camera identity
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=apex-camera
+Group=apex-camera
+SupplementaryGroups=video render apex-recording
+Environment=HOME=/var/lib/apex-camera ROS_HOME=/var/lib/apex-camera/ros ROS_LOG_DIR=/var/log/apex-camera
+EnvironmentFile=-/etc/apex-camera/runtime.env
+WorkingDirectory=/var/lib/apex-camera
+ExecStart=/usr/bin/env APEX_WS_SETUP=/dev/null /opt/kernelmind/apex_camera/bin/camera-health
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectSystem=full
+UMask=0027
+TimeoutStartSec=14

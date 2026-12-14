@@ -1,0 +1,6 @@
+setup.py
+marvin_qp_controller/__init__.py
+marvin_qp_controller.egg-info/PKG-INFO
+marvin_qp_controller.egg-info/SOURCES.txt
+marvin_qp_controller.egg-info/dependency_links.txt
+marvin_qp_controller.egg-info/top_level.txt

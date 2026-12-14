@@ -1,0 +1,18 @@
+[Unit]
+Description=Apex Tool overlay in validated Common Runtime
+After=docker.service apex-stack.service
+Requires=docker.service
+PartOf=apex-stack.service
+[Service]
+Type=notify
+NotifyAccess=main
+RuntimeDirectory=apex-tool-module
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ExecStart=/usr/bin/python3 /opt/kernelmind/apex_tool/libexec/tool_runtime.py run
+ExecStop=/usr/bin/python3 /opt/kernelmind/apex_tool/libexec/tool_runtime.py stop
+ExecStopPost=/usr/bin/python3 /opt/kernelmind/apex_tool/libexec/tool_runtime.py cleanup
+TimeoutStartSec=55
+TimeoutStopSec=45
+KillMode=mixed
+Restart=no

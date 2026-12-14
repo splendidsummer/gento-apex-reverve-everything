@@ -1,0 +1,2 @@
+# OmniPicker direct communication: classic CAN, no data-phase bitrate.
+bitrate: 1000000

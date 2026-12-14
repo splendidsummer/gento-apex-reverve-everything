@@ -1,0 +1,35 @@
+base_controller:
+  ros__parameters:
+    # proportional gains
+    kp_linear: 2.0
+    kd_linear: 0.0
+    kp_angular: 1.5
+    kd_angular: 0.0
+
+    # velocity limits
+    max_linear_vel: 0.3      # m/s  (applied to combined vx/vy magnitude)
+    max_angular_vel: 0.5                    # rad/s
+
+    # goal tolerances
+    goal_tolerance_pos: 0.05  # m
+    goal_tolerance_ang: 0.05  # rad
+    state_timeout: 0.3        # s; stale move/State forces zero output
+    target_timeout: 0.3
+
+    # topic names
+    odom_topic:    "/controller/odom"
+    state_topic:   "move/State"
+    target_topic:  "/target_pose"
+    # ManualMoveCmd channel (same as joy mode): navigation_node spams zero
+    # velocities on move/AutoMoveCmd, which would fight the PD output.
+    cmd_vel_topic: "move/ManualMoveCmd"
+    local_state_topic: "info/base_local_state"
+    # Standard session-frame odometry for QP wholebody closure. Twist remains
+    # in base_link (child frame), matching nav_msgs/Odometry semantics.
+    local_odom_topic: "info/base_local_odom"
+    local_odom_frame_id: "base_session"
+    local_odom_child_frame_id: "base_link"
+    reset_service: "control/base_local_reset"
+
+    # control loop frequency
+    control_frequency: 100.0  # Hz

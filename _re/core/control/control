@@ -1,0 +1,16 @@
+Package: gento-apex
+Version: 1.1.7.4
+Architecture: arm64
+Maintainer: KernelMind <support@kernelmind.com>
+Provides: kernelmind-apex
+Conflicts: kernelmind-apex
+Replaces: kernelmind-apex
+Depends: docker.io | docker-ce, docker-compose-v2 | docker-compose-plugin, nvidia-container-toolkit, ca-certificates, python3, sudo, acl
+Description: Gento Apex - ROS 2 humble robot software stack
+ Versioned compiled ROS 2 release for the Apex Docker runtime on NVIDIA Jetson.
+ Common (non-camera, non-tool) packages only: marvin_msgs, marvin_description,
+ marvin_ros_control, marvin_teleop, recording_playback_nodes_py,
+ node_manager, robot_setting, apex_backend and the other frozen Common
+ allowlist packages.  Camera implementation (gmsl_quadcam) and Tool
+ implementation (apex_tool, grippers, CAN bridge) payload is owned by their
+ independent deliveries and must never appear in this package.

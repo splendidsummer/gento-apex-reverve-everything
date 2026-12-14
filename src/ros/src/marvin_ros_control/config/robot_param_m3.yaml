@@ -1,0 +1,39 @@
+/**:
+  ros__parameters:
+    robot_type: m3
+    robot_ip: 192.168.10.190
+    pd_cmd_cycle_time_ms: 10
+    publish_cmd_pos_debug: false
+    check_cmd_timestamp: true
+    left_joints:
+      - Joint1_L
+      - Joint2_L
+      - Joint3_L
+      - Joint4_L
+      - Joint5_L
+      - Joint6_L
+      - Joint7_L
+    right_joints:
+      - Joint1_R
+      - Joint2_R
+      - Joint3_R
+      - Joint4_R
+      - Joint5_R
+      - Joint6_R
+      - Joint7_R
+    left_base_name: Base_L
+    right_base_name: Base_R
+    eef_name_left: Joint7_L
+    eef_name_right: Joint7_R
+    elbow_ref_dir: [0.0, 0.75, 0.75]
+    # Command limits added by the reconstruction (from the model URDF / .MvKDCfg); see ros/README.md.
+    arm_cmd_min: [-2.9671, -2.0944, -2.9671, -2.5307, -2.9671, -1.0472, -1.5708]
+    arm_cmd_max: [2.9671, 2.0944, 2.9671, 1.0472, 2.9671, 1.0472, 1.5708]
+    left_pd:
+      k: [2.0,2.0,2.0,1.6,0.5,1.0,1.0]
+      d: [0.6,0.6,0.6,0.4,0.2,0.2,0.2]
+    right_pd:
+      k: [2.0,2.0,2.0,1.6,0.5,1.0,1.0]
+      d: [0.6,0.6,0.6,0.4,0.2,0.2,0.2]
+    left_tool: [0.6, 0.0, 0.0, 50.0, 0.004, 0.0, 0.0, 0.004, 0.0, 0.03]
+    right_tool: [0.6, 0.0, 0.0, 50.0, 0.004, 0.0, 0.0, 0.004, 0.0, 0.03]

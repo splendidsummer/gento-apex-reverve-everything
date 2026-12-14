@@ -1,0 +1,20 @@
+[Unit]
+Description=Apex Robot Docker Compose compatibility facade
+Requires=apex-stack.service
+After=apex-stack.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/
+ExecStart=/usr/local/bin/apex-service-compat start robot
+ExecReload=/usr/local/bin/apex-service-compat restart robot
+ExecStop=/usr/local/bin/apex-service-compat stop robot
+Restart=no
+KillSignal=SIGTERM
+TimeoutStartSec=90
+TimeoutStopSec=70
+
+[Install]
+WantedBy=multi-user.target

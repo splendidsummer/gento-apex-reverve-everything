@@ -1,0 +1,23 @@
+{
+  "velocity_limits": {
+    "waist_joint_1": 1.0,
+    "waist_joint_2": 3.14,
+    "waist_joint_3": 3.14,
+    "Head_J1_Joint": 3.14,
+    "Head_J2_Joint": 3.14,
+    "Joint1_L": 3.14,
+    "Joint2_L": 3.14,
+    "Joint3_L": 3.14,
+    "Joint4_L": 3.14,
+    "Joint5_L": 3.14,
+    "Joint6_L": 3.14,
+    "Joint7_L": 3.14,
+    "Joint1_R": 3.14,
+    "Joint2_R": 3.14,
+    "Joint3_R": 3.14,
+    "Joint4_R": 3.14,
+    "Joint5_R": 3.14,
+    "Joint6_R": 3.14,
+    "Joint7_R": 3.14
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tianji M Apex </title>
+  <!-- Load ROSLIB locally first; this blocks parsing to guarantee availability before app runs -->
+  <script src="./libs/roslib.min.js" onerror="console.error('Failed to load ROSLIB from local path')"></script>
+  <!-- Optional CDN fallback for dev only: if local missing, try a CDN without delaying app -->
+  <script>
+    window.addEventListener('DOMContentLoaded', function() {
+      if (!window.ROSLIB) {
+        console.warn('ROSLIB not loaded from local file, attempting CDN fallback');
+        var cdn = document.createElement('script');
+        cdn.src = 'https://cdn.jsdelivr.net/npm/roslib@1.4.1/build/roslib.min.js';
+        cdn.onerror = function() {
+          console.error('Failed to load ROSLIB from CDN');
+          var errorDiv = document.createElement('div');
+          errorDiv.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#ff0000;color:#fff;padding:10px;z-index:9999;text-align:center;';
+          errorDiv.textContent = 'Critical Error: Failed to load ROSLIB library. Please check your network connection.';
+          document.body.appendChild(errorDiv);
+        };
+        cdn.onload = function() {
+          console.log('ROSLIB loaded successfully from CDN');
+        };
+        document.head.appendChild(cdn);
+      } else {
+        console.log('ROSLIB loaded successfully from local file');
+      }
+    });
+  </script>
+    <script type="module" crossorigin src="./assets/index-DbzXo5CB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B0ITeTqz.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- Keep Vite's module script so build/preview injects the right hashed bundle -->
+  </body>
+</html>

@@ -1,0 +1,23 @@
+#!/bin/bash
+set -e
+
+case "${1:-}" in
+  upgrade|failed-upgrade) exit 0 ;;
+esac
+
+STACK_INSTALLER=/usr/local/share/apex/stack/install_stack.sh
+if [ -x "${STACK_INSTALLER}" ]; then
+  "${STACK_INSTALLER}" uninstall || true
+else
+  systemctl disable --now apex-stack.service apex-container-control.service \
+    2>/dev/null || true
+  docker compose -p apex down --remove-orphans 2>/dev/null || true
+fi
+
+rm -f /etc/profile.d/kernelmind_apex.sh
+rm -f /opt/kernelmind/apex/current /opt/kernelmind/apex/install
+rm -f /etc/kernelmind/marvin_ros_control/config
+rm -f /etc/kernelmind/marvin_teleop/config
+systemctl daemon-reload 2>/dev/null || true
+
+exit 0

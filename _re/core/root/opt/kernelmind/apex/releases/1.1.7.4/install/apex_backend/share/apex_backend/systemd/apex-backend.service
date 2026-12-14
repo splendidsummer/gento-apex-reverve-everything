@@ -1,0 +1,20 @@
+[Unit]
+Description=Apex Backend Docker Compose compatibility facade
+Requires=apex-stack.service
+After=apex-stack.service
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/
+ExecStart=/usr/local/bin/apex-service-compat start backend
+ExecReload=/usr/local/bin/apex-service-compat restart backend
+ExecStop=/usr/local/bin/apex-service-compat stop backend
+Restart=no
+KillSignal=SIGTERM
+TimeoutStartSec=90
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

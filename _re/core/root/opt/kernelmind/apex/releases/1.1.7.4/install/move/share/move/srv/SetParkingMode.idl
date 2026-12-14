@@ -1,0 +1,17 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from move/srv/SetParkingMode.srv
+// generated code does not contain a copyright notice
+
+
+module move {
+  module srv {
+    struct SetParkingMode_Request {
+      boolean enable;
+    };
+    struct SetParkingMode_Response {
+      uint32 error_code;
+
+      string error_msg;
+    };
+  };
+};

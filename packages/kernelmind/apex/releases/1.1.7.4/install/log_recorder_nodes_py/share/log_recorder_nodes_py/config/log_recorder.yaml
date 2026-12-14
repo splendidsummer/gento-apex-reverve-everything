@@ -1,0 +1,76 @@
+all_topic_log_recorder:
+  ros__parameters:
+    # Core robot topics are accepted both globally and below ros_namespace.
+    # This lets the same recorder configuration cover Gento and Pro bringup.
+    ros_namespace: "tj"
+    core_allowed_topics:
+      - "joint_states"
+      - "info/eef_left"
+      - "info/eef_right"
+      - "info/joint_feedback"
+      - "info/base_local_state"
+      - "info/base_local_odom"
+      - "info/base_closure_error"
+      - "info/base_teleop/active_mode"
+      - "info/base_teleop/wholebody_holding"
+      - "info/base_teleop/reanchor_seq"
+      - "move/State"
+      - "move/ManualMoveCmd"
+      - "control/base_controller/cmd_vel"
+      - "info/ik_request_mux/active_source"
+      - "info/joint_cmd_mux/active_source"
+      - "info/vr_connected"
+      - "control/eef_cmd_A"
+      - "control/eef_cmd_B"
+      - "control/enableL"
+      - "control/enableR"
+      - "control/footkey"
+      - "control/ik_cmd_A"
+      - "control/ik_cmd_B"
+      - "control/ik_request"
+      - "control/ik_result"
+      - "control/joint_cmd_A"
+      - "control/joint_cmd_B"
+      - "control/joint_cmd_body"
+      - "control/joint_cmd_head"
+      - "control/joint_cmd_plan_A"
+      - "control/joint_cmd_plan_B"
+      - "control/qp_controller/joint_cmd_A"
+      - "control/qp_controller/joint_cmd_B"
+      - "control/playback_control"
+      - "control/target_poseL"
+      - "control/target_poseR"
+      - "control/vr_body"
+      - "control/vr_joy_L"
+      - "control/vr_joy_R"
+      # Gripper (DM/ZY) runs under the active namespace via apex_tool, so the
+      # relative names are matched below /tj as well as at root.
+      - "control/gripperValueL"
+      - "control/gripperValueR"
+      - "info/gripper_feedback_L"
+      - "info/gripper_feedback_R"
+      - "info/gripper_feedback_L_err"
+      - "info/gripper_feedback_R_err"
+      - "info/gripper_state_L"
+      - "info/gripper_state_R"
+    # Tool drivers stay global in the deployed topology.
+    global_tool_topics:
+      - "/hand_left/joint_commands"
+      - "/hand_left/joint_states"
+      - "/hand_right/joint_commands"
+      - "/hand_right/joint_states"
+      # Chassis truth and target pose live at root (base_teleop.launch.py
+      # pushes no namespace), so they are recorded as global topics.
+      - "/target_pose"
+      - "/controller/odom"
+      - "/info/base_local_odom"
+    log_storage_dir: "~/.ros/log"
+    buffer_duration_sec: 300.0
+    max_buffer_bytes: 268435456
+    max_log_bags: 10
+    scan_interval_sec: 2.0
+    storage_id: "mcap"
+
+    # Deprecated compatibility parameters. The C++ live buffer is memory-only.
+    buffer_storage_dir: "~/.ros/.topic_log_buffer"
+    segment_duration_sec: 10

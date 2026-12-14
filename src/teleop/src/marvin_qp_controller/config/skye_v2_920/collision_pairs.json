@@ -1,0 +1,6 @@
+{
+  "collision_pairs": [
+    [["Link4_L_collision", "Link4_R_collision"], ["waist_Link_3_collision"]],
+    [["Link4_L_collision", "Link4_R_collision"], ["base_link_collision"]]
+  ]
+}

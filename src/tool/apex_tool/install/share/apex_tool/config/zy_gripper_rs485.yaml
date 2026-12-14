@@ -1,0 +1,16 @@
+/tj/omni_gripper_motor_node:
+  ros__parameters:
+    left_enabled: true
+    right_enabled: true
+    left_serial_port: /dev/ttysWK1
+    right_serial_port: /dev/ttysWK3
+    left_motor_id: 8
+    right_motor_id: 9
+    baudrate: 115200
+    control_rate_hz: 200.0
+    response_timeout_ms: 50
+    command_timeout_s: 0.5
+    # Equal speed/force avoids the vendor D5/D6 table ambiguity.
+    speed_force_byte: 32
+    acceleration_byte: 32
+    deceleration_byte: 32

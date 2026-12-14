@@ -1,0 +1,17 @@
+[Unit]
+Description=Apex unified Docker Compose stack
+Requires=docker.service apex-container-control.service
+After=network-online.target docker.service apex-container-control.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/apexctl up
+ExecReload=/usr/local/bin/apexctl restart backend
+ExecStop=/usr/local/bin/apexctl down
+TimeoutStartSec=180
+TimeoutStopSec=120
+
+[Install]
+WantedBy=multi-user.target

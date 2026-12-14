@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+
+if [ "${1:-}" = install ] || [ "${1:-}" = upgrade ]; then
+    test -r /etc/apex/apex-stack.env || {
+        echo 'Common Core required. Host-native Tool installation is unsupported.' >&2
+        exit 2
+    }
+    # Do not stop/reconfigure an actuator while Teleop still publishes commands.
+    /usr/bin/python3 - <<'PY'
+from pathlib import Path
+import json
+import re
+import shlex
+import subprocess
+
+def env(path):
+    result={}
+    for line in path.read_text().splitlines():
+        fields=shlex.split(line.removeprefix('export '),comments=True)
+        if len(fields)==1 and '=' in fields[0]:
+            key,value=fields[0].split('=',1)
+            result[key]=value
+    return result
+stack=env(Path('/etc/apex/apex-stack.env'))
+base=env(Path('/etc/apex/apex.env'))
+root=Path(stack.get('APEX_CONFIG_DIR') or base.get('APEX_CONFIG_DIR') or stack['APEX_RUN_HOME']+'/.tj_config/apex-core')
+active=env(root/'generated/current/runtime.env')
+if int(active.get('APEX_CONFIG_SCHEMA_VERSION',0))<3:
+    raise SystemExit('Upgrade/apply Core schema v3 before installing the independent Tool package')
+prefix=stack.get('APEX_CONTAINER_PREFIX','apex')
+if not re.fullmatch(r'[a-zA-Z0-9][a-zA-Z0-9_.-]{0,60}',prefix):
+    raise SystemExit('Invalid Core container prefix')
+result=subprocess.run(['/usr/bin/docker','container','inspect',prefix+'-teleop'],capture_output=True,text=True,timeout=10)
+if result.returncode==0:
+    if json.loads(result.stdout)[0]['State']['Running']:
+        raise SystemExit('Stop Teleop before upgrading Tool')
+elif 'No such' not in result.stderr:
+    raise SystemExit('Cannot verify Teleop state: '+result.stderr.strip())
+PY
+    if command -v systemctl >/dev/null 2>&1; then
+        if [ "$(systemctl show apex-tool-overlay.service -p LoadState --value)" = loaded ]; then
+            systemctl stop apex-tool-overlay.service
+        fi
+    fi
+fi
+
+exit 0
