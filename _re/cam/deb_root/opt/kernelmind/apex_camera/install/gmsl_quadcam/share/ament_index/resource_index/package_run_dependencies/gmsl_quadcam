@@ -1,1 +1,0 @@
-rclcpp;rclcpp_components;marvin_msgs;sensor_msgs;std_msgs;foxglove_msgs;opencv;rosbag2_cpp;rosbag2_storage;launch;launch_ros;ament_index_python;rclpy;rmw_cyclonedds_cpp;python3-yaml;python3-opencv;realsense2_camera;compressed_depth_image_transport;ament_cmake_pytest;ament_cmake_test

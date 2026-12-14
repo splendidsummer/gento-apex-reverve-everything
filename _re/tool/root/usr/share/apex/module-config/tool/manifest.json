@@ -1,8 +1,0 @@
-{
-  "module": "tool",
-  "protocol_version": 1,
-  "version": "2.0.1",
-  "exec": ["/opt/kernelmind/apex_tool/libexec/tool-config"],
-  "actions": ["read", "schema", "validate", "patch", "readiness", "apply", "history", "rollback", "runtime", "lifecycle"],
-  "restart_on_context": ["deployment.ros."]
-}

@@ -1,2 +1,0 @@
-# The recovery supervisor may reset Argus; no shell or other service control.
-apex-camera ALL=(root) NOPASSWD: /usr/bin/systemctl restart nvargus-daemon.service

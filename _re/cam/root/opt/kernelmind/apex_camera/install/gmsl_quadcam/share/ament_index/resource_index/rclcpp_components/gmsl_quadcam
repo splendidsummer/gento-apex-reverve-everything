@@ -1,3 +1,0 @@
-QuadCsiQuickviewNode;lib/libquad_csi_quickview_component.so
-gmsl_quadcam::CameraComponent;lib/libcamera_component.so
-gmsl_quadcam::SharedArgusCameraComponent;lib/libshared_argus_camera_component.so

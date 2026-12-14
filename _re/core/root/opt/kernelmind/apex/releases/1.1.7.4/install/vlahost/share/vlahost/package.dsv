@@ -1,6 +1,0 @@
-source;share/vlahost/hook/pythonpath.ps1
-source;share/vlahost/hook/pythonpath.dsv
-source;share/vlahost/hook/pythonpath.sh
-source;share/vlahost/hook/ament_prefix_path.ps1
-source;share/vlahost/hook/ament_prefix_path.dsv
-source;share/vlahost/hook/ament_prefix_path.sh

@@ -1,8 +1,0 @@
-{
-  "collision_pairs": [
-    [["Arm_L4_Link_collision", "Arm_L5_Link_collision"], ["base_link_collision"]],
-    [["Arm_R4_Link_collision", "Arm_R5_Link_collision"], ["base_link_collision"]],
-    [["Arm_L4_Link_collision", "Arm_L5_Link_collision"], ["Arm_R4_Link_collision", "Arm_R5_Link_collision"]]
-  ]
-}
-

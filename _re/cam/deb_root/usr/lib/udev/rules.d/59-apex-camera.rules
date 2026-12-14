@@ -1,6 +1,0 @@
-# Supported USB Camera models: D435 (0b07) and D405 (0b5b).
-# Run before SDK 60-* final assignments; keep supported cameras group-accessible.
-SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="8086", ATTR{idProduct}=="0b07|0b5b", GROUP:="apex-camera", MODE:="0660"
-# Both supported BSPs expose GMSL capture below this exact platform parent.
-SUBSYSTEM=="video4linux", KERNELS=="tegra-capture-vi", OWNER:="root", GROUP:="video", MODE:="0660"
-SUBSYSTEM=="video4linux", ATTRS{idVendor}=="8086", ATTRS{idProduct}=="0b07|0b5b", OWNER:="root", GROUP:="video", MODE:="0660"

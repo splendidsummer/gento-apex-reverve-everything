@@ -1,7 +1,0 @@
-#!/usr/bin/env bash
-# Called only by the Camera Docker unit, after prepare_compose confirms idle.
-set -euo pipefail
-if [[ "$(cat /opt/kernelmind/apex_camera/ros-distro)" == jazzy ]]; then
-  timeout 20 /usr/bin/systemctl restart nvargus-daemon.service
-  sleep 3
-fi

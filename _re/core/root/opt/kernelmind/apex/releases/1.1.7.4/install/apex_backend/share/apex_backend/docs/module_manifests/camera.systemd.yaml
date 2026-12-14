@@ -1,5 +1,0 @@
-name: camera
-enabled: true
-execution:
-  type: systemd
-  unit: apex-camera.service

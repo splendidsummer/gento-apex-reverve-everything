@@ -1,1 +1,0 @@
-rclcpp;nlohmann-json;rclpy;std_msgs;sensor_msgs;marvin_msgs;rosbag2_cpp;rosbag2_storage;fastapi;pydantic;uvicorn;marvin_qp_controller;rosbag2_storage_mcap;ros2launch;ament_lint_auto;ament_lint_common;ament_cmake_pytest;ament_index_python;rosbag2_py;python3-pytest

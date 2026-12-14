@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-exec docker exec -e APEX_ENV_FILE=/dev/null apex-camera /opt/kernelmind/apex_camera/bin/container-entrypoint /opt/kernelmind/apex_camera/bin/camera-health

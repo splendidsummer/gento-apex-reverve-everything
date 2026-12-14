@@ -1,8 +1,0 @@
-setup.cfg
-setup.py
-log_recorder_nodes_py/__init__.py
-log_recorder_nodes_py/all_topic_log_recorder.py
-log_recorder_nodes_py.egg-info/PKG-INFO
-log_recorder_nodes_py.egg-info/SOURCES.txt
-log_recorder_nodes_py.egg-info/dependency_links.txt
-log_recorder_nodes_py.egg-info/top_level.txt

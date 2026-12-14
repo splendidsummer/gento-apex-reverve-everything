@@ -1,3 +1,0 @@
-source;share/log_recorder_nodes_py/environment/ament_prefix_path.sh
-source;share/log_recorder_nodes_py/environment/path.sh
-source;share/log_recorder_nodes_py/environment/pythonpath.sh
